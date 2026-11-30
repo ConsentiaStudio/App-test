@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="consentia-pagina" content="panel">
-<meta name="consentia-agenda-version" content="4.7.8">
-<meta name="consentia-agenda-firma" content="RpqjzHhy5qUjYXg5cR2cPAAUriXAxmCdqoTMqf40gTpdhTckJJFLO88fGqsPrvRBGL7cFyJVaBYcrkpfQh89Cg==">
+<meta name="consentia-agenda-version" content="4.7.9">
+<meta name="consentia-agenda-firma" content="eJYDb8q4XCkS0TfjtpEdIuIRN0pIXbye2ngPe8WmZk6AQcsBim2n8I33OS/HV7cAyHDT9e80WO123Dw8lkzvAw==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-imLzJfquE76BneF9WFNTOcwLmi+60LRxNdkWnRGbyzc='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0Bl+OcCEURJOBZxZoEdN/VMNm5DZxvRudz8SQVHm0iI='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -187,8 +187,6 @@ body.embed .tabsNav button.on::before{display:none}
 body.embed .days{background:var(--bg);border-bottom:0}
 /* (4.7.1) gráficos de la opción 1 y stock de la opción 3 */
 .ring{flex:none}
-.svBars{display:flex;flex-direction:column;gap:9px}.svT{display:flex;align-items:baseline;gap:10px;font-size:13px;margin-bottom:4px}.svT span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.svT small{color:var(--muted)}
-.svL{height:7px;border-radius:4px;background:var(--line2)}.svL i{display:block;height:100%;border-radius:4px;background:#ff2b91}
 .eqObj{display:flex;align-items:center;gap:8px;justify-content:flex-end}.eqBar{position:relative;width:70px;height:6px;border-radius:3px;background:var(--line2)}.eqBar i{display:block;height:100%;border-radius:3px;background:#ff2b91}.eqBar b{position:absolute;top:-3px;height:12px;border-left:1.5px solid var(--ink)}.eqObj .pct{font-size:11.5px;color:var(--muted);min-width:34px;text-align:right}
 .stk{display:flex;flex-direction:column}.stkR{padding:10px 0;border-top:1px solid var(--line2)}.stkR:first-child{border-top:0}
 .pedir{font-size:10.5px;font-weight:800;color:#111;background:#ffc21a;border-radius:5px;padding:2px 6px;letter-spacing:.02em}
@@ -204,8 +202,6 @@ html[data-theme=oscuro] .tile{background:color-mix(in srgb,var(--c) 24%,#141418)
 .tile strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile strong span{font:inherit}
 .tile small{display:block;font-size:11.5px;opacity:.78;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cols2{display:grid;gap:12px}.cols2>div{display:grid;gap:12px;align-content:start;min-width:0}
-.payB{display:grid;gap:9px}.payB>div{display:flex;align-items:center;gap:10px;font-size:13px}.payB span{width:68px;flex:none}.payB b{width:42px;text-align:right}
-.pbar{flex:1;height:8px;border-radius:99px;background:var(--line2);overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px}
 .cajaBad{display:flex;align-items:center;gap:10px;border-radius:14px;padding:9px 12px;margin-bottom:10px;background:color-mix(in srgb,#e5484d 12%,var(--card));border:1.5px solid #e5484d;color:#c62a30;font-size:13px;font-weight:700}
 html[data-theme=oscuro] .cajaBad{color:#ff8f93;background:color-mix(in srgb,#e5484d 22%,#141418)}
 .cajaBad>b{flex:none;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;display:grid;place-items:center;font-weight:900}
@@ -276,6 +272,7 @@ html[data-theme=oscuro] .eqAv{background:var(--c);color:#fff}.eqLoc{font-weight:
 .hero12{display:flex;flex-direction:column;gap:2px;margin:-4px 0 10px}.hero12 strong{font-size:24px;font-weight:800;letter-spacing:-.02em}.hero12 span{font-size:12.5px;color:var(--ink2)}
 .selInfo{display:flex;gap:9px;align-items:flex-start;background:var(--field);border-radius:12px;padding:8px 11px;margin:0 0 10px;font-size:12.5px;line-height:1.4;color:var(--ink2)}.selInfo:empty{display:none}
 .selInfo>i{width:9px;height:9px;border-radius:3px;background:#ff2b91;margin-top:4px;flex:none}.selInfo b{color:var(--ink)}.selInfo b.up{color:var(--good)}.selInfo b.down{color:var(--bad)}
+.gInfo>i{background:var(--ink)}
 .selInfo.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1)}@keyframes pop{from{opacity:.25;transform:translateY(4px)}}
 .legend.l12{margin-top:8px;font-size:12px;color:var(--muted)}
 #c12{cursor:pointer}
@@ -289,14 +286,27 @@ html[data-theme=oscuro] .eqAv{background:var(--c);color:#fff}.eqLoc{font-weight:
 .rv .chart .b{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.02);transition:transform .7s cubic-bezier(.2,.9,.25,1);transition-delay:calc(var(--k,0) * 16ms + .1s)}
 .rv.in .chart .b{transform:none}
 .rv .chart .lastTip{opacity:0;transition:opacity .3s .7s}.rv.in .chart .lastTip{opacity:1}
-.rv .pbar i,.rv .rb i,.rv .svL i,.rv .objBar>i,.rv .eqBar i{transform-origin:left center;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.9,.25,1) .15s}
-.rv.in .pbar i,.rv.in .rb i,.rv.in .svL i,.rv.in .objBar>i,.rv.in .eqBar i{transform:none}
+.rv .rb i,.rv .objBar>i,.rv .eqBar i{transform-origin:left center;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.9,.25,1) .15s}
+.rv.in .rb i,.rv.in .objBar>i,.rv.in .eqBar i{transform:none}
 main.inR{animation:inR .38s cubic-bezier(.2,.9,.3,1)}main.inL{animation:inL .38s cubic-bezier(.2,.9,.3,1)}
 @keyframes inR{from{opacity:0;transform:translateX(36px)}}@keyframes inL{from{opacity:0;transform:translateX(-36px)}}
 body.embed .tabsNav button,.days button,.locChip,.locAll,.rk,.seeAll,.calD,.calM{transition:transform .12s}
 body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:active,.rk:active,.seeAll:active{transform:scale(.95)}
 
-@media (prefers-reduced-motion:reduce){.rv,.rv .chart .b,.rv .chart .lastTip,.rv .pbar i,.rv .rb i,.rv .svL i,.rv .objBar>i,.rv .eqBar i{opacity:1!important;transform:none!important;transition:none!important}main.inR,main.inL,.selInfo.pop{animation:none}.days .seg i{transition:none}}
+@media (prefers-reduced-motion:reduce){.rv,.rv .chart .b,.rv .chart .lastTip,.rv .rb i,.rv .objBar>i,.rv .eqBar i{opacity:1!important;transform:none!important;transition:none!important}main.inR,main.inL,.selInfo.pop{animation:none}.days .seg i{transition:none}}
+/* ===================== (4.7.9) dos donuts (formas de pago · lo que más factura) y los gastos de 12 meses ===================== */
+.dnCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.dnH{min-width:0}.dnH .ch{flex-direction:column;align-items:flex-start;gap:0;margin-bottom:8px}.dnH .ch h2{font-size:14.5px}
+.dnW{position:relative;width:100%;max-width:150px;margin:0 auto 10px;aspect-ratio:1}
+.dn{display:block;width:100%;height:100%}.dn circle{fill:none;stroke-width:13}.dnBg{stroke:var(--line2,#f1f1f3)}
+.dnC{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22%;pointer-events:none}
+.dnC b{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}.dnC small{font-size:10.5px;color:var(--muted);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dnL{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:12.5px}
+.dnL li{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:7px;align-items:center}
+.dnL i{width:9px;height:9px;border-radius:3px}.dnL span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dnL b{font-weight:700}
+.rv .dnS{stroke-dasharray:0 var(--c)!important;transition:stroke-dasharray .9s cubic-bezier(.2,.9,.25,1);transition-delay:calc(var(--k,0) * 90ms + .1s)}
+.rv.in .dnS{stroke-dasharray:var(--len) calc(var(--c) - var(--len))!important}
+@media (prefers-reduced-motion:reduce){.rv .dnS{transition:none!important;stroke-dasharray:var(--len) calc(var(--c) - var(--len))!important}}
 </style>
 </head>
 <body>
@@ -487,7 +497,7 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
     main.innerHTML = h;
     var cols = document.getElementById('cols'); if (cols) columns(cols, d, false, { mono: true });
     main.querySelectorAll('[data-cl]').forEach(function (el) { var x = d[+el.dataset.cl]; if (x) columns(el, [x], true); });
-    var c12 = document.getElementById('c12'); if (c12) draw12(c12, d);
+    redraw12();
     motion(main);
     // (4.7.5) Elegir local: la fila que se desliza, «🔍 N» (la lista entera) y, desde Resumen, la comparativa
     main.querySelectorAll('[data-loc]').forEach(function (b) { b.onclick = function () { st.loc = b.dataset.loc; st.tab = 'locales'; draw(); window.scrollTo(0, 0); }; });
@@ -538,11 +548,6 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
   // La caja del día anterior de cada local (la publica cada local desde la 4.7.5; uno con una versión de antes: «sin dato»).
   function cajaOf(x) { var c = x.dia && x.diaExacto && x.dia.cajaAyer; return !c ? null : c.cerrada === false ? 'mal' : c.cerrada === true ? 'ok' : null; }
   function cajaDia(x) { var c = x.dia && x.dia.cajaAyer; return c && c.dia ? cap(new Date(c.dia + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric' })) : ''; }
-  function payBars(pm, none) {
-    var pk = Object.keys(pm).filter(function (k) { return pm[k] > 0; }).sort(function (a, b) { return pm[b] - pm[a]; }), pt = sum(pk, function (k) { return pm[k]; });
-    if (!pt) return '<p class="empty">' + (none || 'Ningún cobro ese día.') + '</p>';
-    return '<div class="payB">' + pk.map(function (k) { var p = Math.round(pm[k] / pt * 100); return '<div><span>' + esc(k) + '</span><div class="pbar"><i style="width:' + p + '%;background:' + (PAYC[k] || '#6250d6') + '"></i></div><b class="num">' + p + ' %</b></div>'; }).join('') + '</div>';
-  }
   function tabResumen(d, bad) {
     if (st.modo === 'mes') return resumenMes(d, bad);
     var withDay = d.filter(function (x) { return x.dia && x.diaExacto; }), hoy = st.day === today();
@@ -554,7 +559,7 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
       tile('Ticket medio', money(c ? f / c : 0), 'por cobro', TC.azul) + '</div>';
     var pm = {}; withDay.forEach(function (x) { var m = x.dia.porMetodo || {}; Object.keys(m).forEach(function (k) { pm[k] = (pm[k] || 0) + (Number(m[k]) || 0); }); });
     var left = '<div class="card"><div class="ch"><h2>Facturación · 30 días</h2><small>' + (hoy ? 'hoy en rosa' : 'ese día en rosa') + '</small></div><div class="chart" id="cols" data-mono="1"></div></div>' +
-      '<div class="card"><div class="ch"><h2>Formas de pago · ' + (hoy ? 'hoy' : 'ese día') + '</h2><small>' + c + ' cobros</small></div>' + payBars(pm) + '</div>' + card12(d);
+      donutsCard(pm, [].concat.apply([], withDay.map(function (x) { return x.dia.servicios || []; })), hoy ? 'hoy' : 'ese día', false) + card12(d) + cardG12(d);
     var all = d.concat(bad); // (los que todavía no se pueden leer también cuentan: salen «sin cobros»)
     return h + '<div class="cols2"><div>' + left + '</div>' + (all.length > 1 ? '<div>' + compareCard(all, hoy) + '</div>' : '') + '</div>'; // (4.7.8) con un local también: la misma separación
   }
@@ -571,7 +576,7 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
       tile('Ticket medio', money(c ? f / c : 0), c + (c === 1 ? ' cobro' : ' cobros'), TC.azul) + '</div>';
     var pm = {}; ms.forEach(function (x) { var m = x.mes.porMetodo || {}; Object.keys(m).forEach(function (k) { pm[k] = (pm[k] || 0) + (Number(m[k]) || 0); }); });
     var left = '<div class="card"><div class="ch"><h2>' + esc(mname(ym)) + ' · día a día</h2><small>' + (cur ? 'hoy en rosa' : 'el mes entero') + '</small></div><div class="chart" id="cols" data-mono="1"></div></div>' +
-      '<div class="card"><div class="ch"><h2>Formas de pago · ' + esc(nm) + '</h2><small>' + c + ' cobros</small></div>' + payBars(pm, 'Ningún cobro ese mes.') + '</div>' + card12(d);
+      donutsCard(pm, [].concat.apply([], ms.map(function (x) { return x.mes.servicios || []; })), nm, true) + card12(d) + cardG12(d);
     var all = d.concat(bad);
     return h + '<div class="cols2"><div>' + left + '</div>' + (all.length > 1 ? '<div>' + compareCard(all, false, ym) + '</div>' : '') + '</div>';
   }
@@ -583,21 +588,36 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
       out.push({ ym: m, v: v, a: a, has: has }); }
     return out;
   }
-  function card12(d) {
-    var ms = months12(d); if (!ms.some(function (m) { return m.has; })) return '';
+  // (4.7.9) key: '' en Resumen (todos los locales) o 'L' en Locales (ese local); data-c12 dice de quién son los datos.
+  function card12(d, key, who) {
+    key = key || ''; var ms = months12(d); if (!ms.some(function (m) { return m.has; })) return '';
     var t = sum(ms, function (m) { return m.v; }), a = sum(ms, function (m) { return m.a; });
-    return '<div class="card" id="anio"><div class="ch"><h2>Últimos 12 meses</h2><small>' + esc(mshort(ms[0].ym)) + ' – ' + esc(mshort(ms[11].ym)) + '</small></div>' +
+    return '<div class="card" id="anio' + key + '"><div class="ch"><h2>Facturación · últimos 12 meses</h2><small>' + esc(mshort(ms[0].ym)) + ' – ' + esc(mshort(ms[11].ym)) + '</small></div>' +
       '<div class="hero12"><strong class="num">' + money0(t) + '</strong>' + (a ? '<span><b class="' + (t >= a ? 'up' : 'down') + '">' + pctTxt(t, a) + '</b> que los 12 meses de antes · ' + money0(a) + '</span>' : '') + '</div>' +
-      '<div class="selInfo" id="selInfo"></div><div class="chart" id="c12"></div>' +
+      '<div class="selInfo" id="selInfo' + key + '"></div><div class="chart" id="c12' + key + '" data-c12="' + esc(who == null ? 'all' : who) + '"></div>' +
       '<div class="legend l12"><span><i style="background:var(--barM)"></i>Este año</span><span><i style="background:var(--barL)"></i>Un año antes</span><span><i style="background:#ff2b91"></i>El mes elegido</span></div></div>';
   }
+  function sel12(ms) { var ym = st.day.slice(0, 7); return st.sel12 && ms.some(function (m) { return m.ym === st.sel12; }) ? st.sel12 : ym; }
+  function scale12(max) { var stepV = max > 40000 ? 20000 : max > 20000 ? 10000 : max > 8000 ? 5000 : max > 4000 ? 2000 : max > 2000 ? 1000 : max > 800 ? 500 : 200; return { step: stepV, top: Math.max(stepV, Math.ceil(max / stepV) * stepV) }; }
+  function axis12(W, H, pl, pb, sc, y) { var s = ''; for (var g = 0; g <= sc.top; g += sc.step) s += '<line x1="' + pl + '" x2="' + W + '" y1="' + y(g) + '" y2="' + y(g) + '" style="stroke:var(--grid)"/><text x="' + (pl - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + (g >= 1000 ? (g / 1000).toLocaleString('es-ES') + ' mil' : g) + ' €</text>'; return s; }
+  // Tocar un mes en una gráfica de 12 meses lo marca en todas las de la pantalla (facturación y gastos).
+  function tap12(e) { var r = e.target.closest && e.target.closest('.hit'); if (!r) return; st.sel12 = r.dataset.ym; redraw12(true); }
+  function redraw12(pop) {
+    var dd = (st.data || []).filter(function (x) { return x.dia || x.mes; });
+    var mainEl = document.getElementById('main'); if (!mainEl) return;
+    mainEl.querySelectorAll('[data-c12],[data-g12]').forEach(function (el) {
+      var k = el.getAttribute('data-c12') || el.getAttribute('data-g12'), d = k === 'all' ? dd : [dd[+k]].filter(Boolean);
+      if (el.hasAttribute('data-c12')) draw12(el, d); else drawG12(el, d);
+      if (pop !== undefined) el.querySelectorAll('.b').forEach(function (b) { b.style.transition = 'none'; b.style.transform = 'none'; });
+      var info = el.parentNode.querySelector('.selInfo'); if (pop && info) { info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop'); }
+    });
+  }
   function draw12(el, d) {
-    var ms = months12(d), ym = st.day.slice(0, 7), sel = st.sel12 && ms.some(function (m) { return m.ym === st.sel12; }) ? st.sel12 : ym;
+    var ms = months12(d), sel = sel12(ms);
     var W = el.clientWidth || 340, H = W < 500 ? 170 : 210, pl = 40, pb = 22, gw = (W - pl) / 12;
-    var max = Math.max.apply(null, ms.map(function (m) { return Math.max(m.v, m.a); }).concat([1])), stepV = max > 40000 ? 20000 : max > 20000 ? 10000 : max > 8000 ? 5000 : max > 4000 ? 2000 : 1000, top = Math.ceil(max / stepV) * stepV;
+    var sc = scale12(Math.max.apply(null, ms.map(function (m) { return Math.max(m.v, m.a); }).concat([1]))), top = sc.top;
     var y = function (v) { return (H - pb) - v / top * (H - pb - 6); };
-    var s = '<svg height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Facturación de los últimos 12 meses y del año anterior">';
-    for (var g = 0; g <= top; g += stepV) s += '<line x1="' + pl + '" x2="' + W + '" y1="' + y(g) + '" y2="' + y(g) + '" style="stroke:var(--grid)"/><text x="' + (pl - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + (g >= 1000 ? (g / 1000).toLocaleString('es-ES') + ' mil' : g) + ' €</text>';
+    var s = '<svg height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Facturación de los últimos 12 meses y del año anterior">' + axis12(W, H, pl, pb, sc, y);
     var bw = Math.max(3, Math.min(14, gw * 0.34));
     ms.forEach(function (m, i) { var x0 = pl + i * gw + gw / 2, on = m.ym === sel;
       if (m.a > 0) s += '<rect class="b" style="--k:' + i + ';fill:var(--barL)" x="' + (x0 - bw - 1).toFixed(1) + '" y="' + y(m.a).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, H - pb - y(m.a)).toFixed(1) + '" rx="2"/>';
@@ -605,9 +625,71 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
       s += '<text x="' + x0.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle"' + (on ? ' style="fill:var(--ink);font-weight:800"' : '') + '>' + esc(mname(m.ym).charAt(0)) + '</text>';
       s += '<rect class="hit" data-ym="' + m.ym + '" x="' + (pl + i * gw).toFixed(1) + '" y="0" width="' + gw.toFixed(1) + '" height="' + (H - pb) + '" fill="transparent"/>'; });
     el.innerHTML = s + '</svg>';
-    var info = document.getElementById('selInfo'), m = ms.filter(function (q) { return q.ym === sel; })[0];
+    var info = el.parentNode.querySelector('.selInfo'), m = ms.filter(function (q) { return q.ym === sel; })[0];
     if (info && m) info.innerHTML = '<i></i><span><b>' + esc(mname(m.ym)) + ' ' + m.ym.slice(0, 4) + ': ' + money0(m.v) + '</b>' + (m.ym === today().slice(0, 7) ? ' (va por el día ' + (+today().slice(8, 10)) + ')' : '') + '<br>' + esc(mname(m.ym)) + ' ' + (+m.ym.slice(0, 4) - 1) + ': ' + (m.a ? money0(m.a) + ' · <b class="' + (m.v >= m.a ? 'up' : 'down') + '">' + pctTxt(m.v, m.a) + '</b>' : 'sin datos') + '</span>';
-    el.onclick = function (e) { var r = e.target.closest && e.target.closest('.hit'); if (!r) return; st.sel12 = r.dataset.ym; draw12(el, d); el.querySelectorAll('.b').forEach(function (b) { b.style.transition = 'none'; b.style.transform = 'none'; }); if (info) { info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop'); } };
+    el.onclick = tap12;
+  }
+  // (4.7.9) Los gastos de cada mes (los últimos 12), separados por tipo: fijos (alquiler, luz, el agua repartida…), los
+  // apuntados a mano y el personal (sueldos, Seguridad Social y comisiones). Un mes publicado por una versión anterior,
+  // sin el desglose, sale entero en gris («sin desglose»).
+  var GT = [['fijos', 'Fijos', '#6250d6'], ['apuntados', 'Apuntados', '#eb6834'], ['personal', 'Personal', '#2a78d6'], ['otros', 'Sin desglose', '#b8b6bf']];
+  function gastos12(d) {
+    var ym = st.day.slice(0, 7), out = [];
+    for (var j = 11; j >= 0; j--) { var m = addMonths(ym, -j), o = { ym: m, fijos: 0, apuntados: 0, personal: 0, otros: 0, t: 0, has: false };
+      d.forEach(function (x) { var mm = x.meses && x.meses[m]; if (!mm) return; o.has = true; var g = mm.gastosTipo;
+        if (g) { o.fijos += Number(g.fijos) || 0; o.apuntados += Number(g.apuntados) || 0; o.personal += Number(g.personal) || 0; } else o.otros += Number(mm.gastos) || 0; });
+      o.t = o.fijos + o.apuntados + o.personal + o.otros; out.push(o); }
+    return out;
+  }
+  function cardG12(d, key, who) {
+    key = key || ''; var ms = gastos12(d); if (!ms.some(function (m) { return m.has; })) return '';
+    var t = sum(ms, function (m) { return m.t; }), n = ms.filter(function (m) { return m.has; }).length;
+    return '<div class="card" id="gastos12' + key + '"><div class="ch"><h2>Gastos · últimos 12 meses</h2><small>' + esc(mshort(ms[0].ym)) + ' – ' + esc(mshort(ms[11].ym)) + '</small></div>' +
+      '<div class="hero12"><strong class="num">' + money0(t) + '</strong><span>de media ' + money0(n ? t / n : 0) + ' al mes</span></div>' +
+      '<div class="selInfo gInfo" id="gInfo' + key + '"></div><div class="chart" id="g12' + key + '" data-g12="' + esc(who == null ? 'all' : who) + '"></div>' +
+      '<div class="legend l12">' + GT.filter(function (g) { return ms.some(function (m) { return m[g[0]] > 0; }); }).map(function (g) { return '<span><i style="background:' + g[2] + '"></i>' + g[1] + '</span>'; }).join('') + '</div></div>';
+  }
+  function drawG12(el, d) {
+    var ms = gastos12(d), sel = sel12(ms);
+    var W = el.clientWidth || 340, H = W < 500 ? 170 : 210, pl = 40, pb = 22, gw = (W - pl) / 12;
+    var sc = scale12(Math.max.apply(null, ms.map(function (m) { return m.t; }).concat([1]))), top = sc.top;
+    var y = function (v) { return (H - pb) - v / top * (H - pb - 6); };
+    var s = '<svg height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gastos de los últimos 12 meses, por tipo">' + axis12(W, H, pl, pb, sc, y);
+    var bw = Math.max(4, Math.min(20, gw * 0.5));
+    ms.forEach(function (m, i) { var x0 = pl + i * gw + gw / 2, on = m.ym === sel, base = 0;
+      GT.forEach(function (g) { var v = m[g[0]]; if (!(v > 0)) return; var y0 = y(base), y1 = y(base + v); base += v;
+        s += '<rect class="b" style="--k:' + i + ';fill:' + g[2] + ';opacity:' + (on ? 1 : .55) + '" x="' + (x0 - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y0 - y1).toFixed(1) + '"/>'; });
+      s += '<text x="' + x0.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle"' + (on ? ' style="fill:var(--ink);font-weight:800"' : '') + '>' + esc(mname(m.ym).charAt(0)) + '</text>';
+      s += '<rect class="hit" data-ym="' + m.ym + '" x="' + (pl + i * gw).toFixed(1) + '" y="0" width="' + gw.toFixed(1) + '" height="' + (H - pb) + '" fill="transparent"/>'; });
+    el.innerHTML = s + '</svg>';
+    var info = el.parentNode.querySelector('.selInfo'), m = ms.filter(function (q) { return q.ym === sel; })[0];
+    if (info && m) info.innerHTML = '<i></i><span><b>' + esc(mname(m.ym)) + ' ' + m.ym.slice(0, 4) + ': ' + money0(m.t) + '</b>' + (m.ym === today().slice(0, 7) ? ' (va por el día ' + (+today().slice(8, 10)) + ')' : '') + '<br>' +
+      (m.has ? GT.filter(function (g) { return m[g[0]] > 0; }).map(function (g) { return esc(g[1]) + ' ' + money0(m[g[0]]); }).join(' · ') || 'sin gastos' : 'sin datos') + '</span>';
+    el.onclick = tap12;
+  }
+  // (4.7.9) Dos donuts, uno al lado del otro: las formas de pago y lo que más factura (del día o del mes, según «Día / Mes»).
+  var SVC = ['#ff2b91', '#2a78d6', '#1baf7a', '#eda100', '#b8b6bf'];
+  function donut(parts, total, label) {
+    var R = 42, C = 2 * Math.PI * R, off = 0, s = '<svg class="dn" viewBox="0 0 110 110" role="img" aria-label="' + esc(label) + '"><circle cx="55" cy="55" r="' + R + '" class="dnBg"/>';
+    parts.forEach(function (p, i) { var len = p.v / total * C; s += '<circle class="dnS" cx="55" cy="55" r="' + R + '" transform="rotate(-90 55 55)" style="--k:' + i + ';--len:' + len.toFixed(2) + ';--c:' + C.toFixed(2) + ';stroke:' + p.c + ';stroke-dasharray:' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + ';stroke-dashoffset:' + (-off).toFixed(2) + '"/>'; off += len; });
+    return s + '</svg>';
+  }
+  function donutHalf(id, title, when, parts, center, sub, none) {
+    var t = sum(parts, function (p) { return p.v; });
+    return '<div class="dnH" id="' + id + '"><div class="ch"><h2>' + title + '</h2><small>' + esc(when) + '</small></div>' + (t > 0 ?
+      '<div class="dnW">' + donut(parts, t, title) + '<div class="dnC"><b class="num">' + center + '</b><small>' + esc(sub) + '</small></div></div><ul class="dnL">' +
+      parts.map(function (p) { return '<li><i style="background:' + p.c + '"></i><span>' + esc(p.n) + '</span><b class="num">' + Math.round(p.v / t * 100) + ' %</b></li>'; }).join('') + '</ul>' : '<p class="empty">' + none + '</p>') + '</div>';
+  }
+  function donutsCard(pm, svs, when, mesM) {
+    var pk = Object.keys(pm || {}).filter(function (k) { return pm[k] > 0; }).sort(function (a, b) { return pm[b] - pm[a]; });
+    var pp = pk.map(function (k, i) { return { n: k, v: Number(pm[k]) || 0, c: PAYC[k] || COLORS[(i + 3) % COLORS.length] }; });
+    var by = {}; (svs || []).forEach(function (q) { if (q && q.nombre) by[q.nombre] = (by[q.nombre] || 0) + (Number(q.importe) || 0); });
+    var sv = Object.keys(by).filter(function (k) { return by[k] > 0; }).sort(function (a, b) { return by[b] - by[a]; });
+    var sp = sv.slice(0, 4).map(function (k, i) { return { n: k, v: by[k], c: SVC[i] }; }), rest = sum(sv.slice(4), function (k) { return by[k]; });
+    if (rest > 0) sp.push({ n: 'Otros', v: rest, c: SVC[4] });
+    var none = mesM ? 'Nada ese mes.' : 'Nada ese día.';
+    return '<div class="card dnCard" id="donas">' + donutHalf('dnPago', 'Formas de pago', when, pp, money0(sum(pp, function (p) { return p.v; })), 'cobrado', none) +
+      donutHalf('dnServ', 'Lo que más factura', when, sp, sp.length ? Math.round(sp[0].v / sum(sp, function (p) { return p.v; }) * 100) + ' %' : '', sp.length ? sp[0].n : '', none) + '</div>';
   }
   // (4.7.5) La comparativa de locales (en Resumen): sirve igual con 2 que con 30.
   function compareCard(d, hoy, ym) {
@@ -693,10 +775,10 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
       tile('Ticket medio · ' + (hoy ? 'hoy' : 'ese día'), di && di.cobros ? money(di.facturacion / di.cobros) : '—', di ? di.cobros + (di.cobros === 1 ? ' cobro' : ' cobros') : '', TC.ambar, 'tmDia') + tmMes + '</div>';
     var left = (m && Number(m.objetivo) > 0 ? '<div class="card">' + objBar(m) + '</div>' : '') +
       '<div class="card"><div class="ch"><h2>' + (mesM ? esc(mname(ym)) + ' · día a día' : 'Facturación y gastos · 30 días') + '</h2><small><i class="ln"></i>gastos</small></div><div class="chart" data-cl="' + d.indexOf(x) + '"></div></div>';
-    var sv = (m && m.servicios) || [], top = Math.max.apply(null, sv.map(function (s) { return s.importe; }).concat([1]));
-    var right = (mesM ? (m ? '<div class="card"><div class="ch"><h2>Formas de pago · ' + esc(mname(ym).toLowerCase()) + '</h2><small>' + m.cobros + ' cobros</small></div>' + payBars(m.porMetodo || {}, 'Ningún cobro ese mes.') + '</div>' : '')
-      : di ? '<div class="card"><div class="ch"><h2>Formas de pago · ' + (hoy ? 'hoy' : 'ese día') + '</h2><small>' + di.cobros + ' cobros</small></div>' + payBars(di.porMetodo || {}) + '</div>' : '') +
-      (sv.length ? '<div class="card"><div class="ch"><h2>Lo que más factura</h2><small>' + esc(mname(ym)) + ' · veces · €</small></div><div class="svBars">' + sv.slice(0, 5).map(function (s) { return '<div class="svB"><div class="svT"><span>' + esc(s.nombre) + '</span><small>' + s.veces + ' ×</small><b class="num">' + money0(s.importe) + '</b></div><div class="svL"><i style="width:' + (s.importe / top * 100).toFixed(1) + '%;background:' + x.color + '"></i></div></div>'; }).join('') + '</div></div>' : '');
+    // (4.7.9) Formas de pago y Lo que más factura, en dos donuts (del día o del mes); y los 12 meses: facturación y gastos.
+    var xi = String(d.indexOf(x));
+    var right = (mesM ? (m ? donutsCard(m.porMetodo || {}, m.servicios || [], mname(ym).toLowerCase(), true) : '') : di ? donutsCard(di.porMetodo || {}, di.servicios || [], hoy ? 'hoy' : 'ese día', false) : '') +
+      card12([x], 'L', xi) + cardG12([x], 'L', xi);
     return h + '<div class="cols2"><div>' + left + '</div><div>' + right + '</div></div></div>';
   }
   // (4.3.0) Cuánto lleva del objetivo del mes (lo pone el empresario en Ajustes → Empresa → Locales); (4.7.5) con la raya
@@ -783,7 +865,7 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
   function closeCal() { ['calBack', 'calBox'].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); }); document.removeEventListener('keydown', calKey); }
 
   /* ---------------- arranque ---------------- */
-  var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { var dd = (st.data || []).filter(function (x) { return x.dia || x.mes; }), c = document.getElementById('cols'), c12 = document.getElementById('c12'); if (c && st.data) columns(c, dd, false, { mono: true }); if (c12 && st.data) draw12(c12, dd); [c, c12].forEach(function (el) { if (el) el.querySelectorAll('.b').forEach(function (b) { b.style.transition = 'none'; b.style.transform = 'none'; }); }); }, 200); });
+  var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { var dd = (st.data || []).filter(function (x) { return x.dia || x.mes; }), c = document.getElementById('cols'), c12 = null; if (c && st.data) columns(c, dd, false, { mono: true }); if (st.data) redraw12(false); [c, c12].forEach(function (el) { if (el) el.querySelectorAll('.b').forEach(function (b) { b.style.transition = 'none'; b.style.transform = 'none'; }); }); }, 200); });
   // (4.7.8) Al bajar, las pestañas y el «‹ día ›» se quedan arriba (con una sombra suave).
   addEventListener('scroll', function () { document.body.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
   if (!C) { app.innerHTML = '<div class="lwrap"><div class="lcard"><div class="msg bad">Este navegador no puede descifrar (hace falta https y un navegador actual).</div></div></div>'; return; }
