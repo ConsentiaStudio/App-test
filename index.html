@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="consentia-agenda-version" content="4.7.9">
-<meta name="consentia-agenda-firma" content="d8+ChjqQyQXz3Pwqc+DbY95WjFL6+dzxeFunBSf4/0iW/6D/YLUCwD0bQfeOtj3Xc/CHX5vplz46y/9rj5zdCQ==">
+<meta name="consentia-agenda-version" content="4.8.0">
+<meta name="consentia-agenda-firma" content="2z7HFM9QrSf14HadHeC2Y1VNoOKo35Rw9pvkIXsIC1D0wl0XlVT1BFM126FmqDLZxR4HJNU4cTUqin678dMsDg==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-BzlOZclQEHV18qBKjgm7U6dpz2KF7tsXS/3VSUuFTLA='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-TNQHzTp34h7+0I3ntuDa0mjgbiwku7FOTMIAZJen3nM='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -825,7 +825,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   var INST = { prompt: null, shown: false };
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST.prompt = e; });
   function isStandalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
-  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) /* (4.8.0) el iPad, por su userAgent (la propiedad «platform» está anticuada) */; }
   // (4.7.7) En el iPhone, Safari y la app instalada NO comparten nada: lo que se pide en Safari no lo ve el icono.
   function iosSafari() { return isIOS() && !isStandalone() && window.parent === window; }
   function iosApp() { return isIOS() && isStandalone(); }
