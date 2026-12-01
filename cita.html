@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="consentia-pagina" content="cita">
-<meta name="consentia-agenda-version" content="4.7.9">
-<meta name="consentia-agenda-firma" content="LTbH8dwV7i7NQw3X635+tYl7UAmV3kde73hPBGNEYL8M9dU0tCJXcwRXPZ98FP2Xx/Qzr66SYEKV84QqjW2PDA==">
+<meta name="consentia-agenda-version" content="4.8.0">
+<meta name="consentia-agenda-firma" content="GsgZqbAUtle1bqIYM8gMhzcJZ0RKXA4BPvAt7xxBM+SegwR/FyDGZVrTYpLaHAwzNrScAlEzJsP+ZD6VSamcBQ==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-htyAUJWZBfYtWHxcoZZqSRxhCYLalc3lTRY5iqUb+gc='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-U/SoB3ex+vjivLM/BRza33Pfib5tUZfF98RYqI4SjQo='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="cita.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -497,7 +497,7 @@ html[data-theme=oscuro] .ap .d.ok{background:#12301f}html[data-theme=oscuro] .ap
   var INST = { prompt: null, shown: false };
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST.prompt = e; });
   function isStandalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
-  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) /* (4.8.0) el iPad, por su userAgent (la propiedad «platform» está anticuada) */; }
   function instCheck() {
     if (INST.shown || isStandalone() || navigator.webdriver || !link.k) return; INST.shown = true;
     var android = /android/i.test(navigator.userAgent); if (!isIOS() && !android && !INST.prompt) return; if ((+store('instalar') || 0) > Date.now() || document.getElementById('shBack')) return;
