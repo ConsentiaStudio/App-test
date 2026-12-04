@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="consentia-agenda-version" content="4.8.2">
-<meta name="consentia-agenda-firma" content="nxAosbxZrY/wI1dATn0wsC4wGvoPYvdgi/QRroPcLlc9A+By45nqv4iIpFp6Q1/gJtoIdVri3ybQUe/xubB4BQ==">
+<meta name="consentia-agenda-version" content="4.8.3">
+<meta name="consentia-agenda-firma" content="Tw8mPUtaYq1MmghQdTyOxd+GRRPljL7EATPFciXrpUwDmWXeledT3VSb2q2X+VAJ2QLAFYSf0szAz1enC7AzBw==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-TNQHzTp34h7+0I3ntuDa0mjgbiwku7FOTMIAZJen3nM='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-L9uXKPt1qVlZ/x5Sjk0EkUHILETZ/GJuga/vZ8JmFGU='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -831,13 +831,15 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   function iosApp() { return isIOS() && isStandalone(); }
   function instKv(v) { return temaDb().then(function (db) { return new Promise(function (res) { var tx = db.transaction('k', v === undefined ? 'readonly' : 'readwrite'), os = tx.objectStore('k'); var q = v === undefined ? os.get('instalar') : os.put(v, 'instalar'); q.onsuccess = function () { res(q.result); }; q.onerror = function () { res(null); }; tx.oncomplete = function () { db.close(); }; }); }); }
   async function instCheck() {
-    if (INST.shown || isStandalone() || window.parent !== window || navigator.webdriver || acc.iosFirst) return; INST.shown = true;
+    if (INST.shown || isStandalone() || window.parent !== window || navigator.webdriver || acc.iosFirst) return;
+    if (isIOS() && acc.rec && acc.rec.state !== 'activo') return; // (4.8.3) esperando la aprobación: se ofrece después
+    INST.shown = true; if (isIOS()) xferKeep();
     var android = /android/i.test(navigator.userAgent); if (!isIOS() && !android && !INST.prompt) return;
     var until = 0; try { until = +(await instKv()) || 0; } catch (e) { } if (until > Date.now() || document.querySelector('.sheetBack')) return;
     var steps = isIOS() ? [['Toca ', 'Compartir', ' abajo en Safari'], ['Elige ', 'Añadir a pantalla de inicio', ''], ['Toca ', 'Añadir', ' arriba a la derecha']]
       : INST.prompt ? [['Toca ', 'Instalar', ' aquí abajo'], ['Acepta en el aviso del móvil', '', ''], ['Ya la tienes en la pantalla de inicio', '', '']] : [['Toca el menú ', '⋮', ' de Chrome'], ['Elige ', 'Instalar aplicación', ''], ['Acepta', '', '']];
     sheet([el('div', { class: 'instSheet', id: 'instalar' }, [el('div', { class: 'instIco' }, [el('img', { src: 'icono-192.png', alt: '' })]), el('h2', { text: 'Instala la app' }),
-      el('p', { class: 'sub', text: 'Ábrela con un toque desde la pantalla de inicio, a pantalla completa.' + (isIOS() && acc.me ? ' Al abrir la app instalada tendrás que volver a pedir acceso (Safari y la app no comparten nada).' : '') }),
+      el('p', { class: 'sub', text: 'Ábrela con un toque desde la pantalla de inicio, a pantalla completa.' + (isIOS() && acc.me ? ' Tu acceso pasa a la app: al abrirla, escribe tu contraseña (la misma).' : '') }),
       el('div', { class: 'instSteps' }, steps.map(function (x, i) { return el('div', { class: 'instStep' }, [el('i', { text: String(i + 1) }), el('span', {}, [x[0], x[1] ? el('b', { text: x[1] }) : null, x[2]])]); }))])],
       function (close) { return el('div', {}, [!isIOS() && INST.prompt ? el('button', { type: 'button', class: 'instGo', id: 'instalarYa', text: 'Instalar', on: { click: function () { var pr = INST.prompt; INST.prompt = null; close(); try { pr.prompt(); } catch (e) { } } } }) : null,
         el('button', { type: 'button', class: 'instNo', id: 'instalarNo', text: 'Ahora no', on: { click: function () { close(); instKv(Date.now() + 14 * 86400e3).catch(function () { }); } } })]); }, false);
@@ -877,8 +879,9 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   // publicadas con una versión anterior (rama «Parla-Este» o «agenda-…») se siguen encontrando por su ubicación.
   function slug(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
   function centerSlug(c) { return !c ? '' : ZONE_RE.test(c.key) ? c.key : c.data ? slug(c.data.center.l || c.data.center.n) : ''; }
-  function wanted() { try { return slug(decodeURIComponent(String(location.hash || '').replace(/^#/, ''))); } catch (e) { return ''; } }
-  function setHash(c) { var s = centerSlug(c); try { if (s && wanted() !== s) history.replaceState(null, '', '#' + s); } catch (e) { } }
+  // (4.8.3) En la dirección, detrás de «#»: el centro (…/#getafe) y, en el iPhone en Safari, «&t=…» (el acceso para la app).
+  function wanted() { try { var h = String(location.hash || '').replace(/^#/, '').split('&')[0]; return /^[it]=/.test(h) ? '' : slug(decodeURIComponent(h)); } catch (e) { return ''; } }
+  function setHash(c) { var s = centerSlug(c); try { if (s && wanted() !== s) history.replaceState(null, '', '#' + s + (XFER && XFER.tok ? '&t=' + XFER.tok : '')); } catch (e) { } }
   function mins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(String(t || '')); return m ? Math.min(1440, +m[1] * 60 + +m[2]) : 0; }
   function hm(m) { m = Math.round(m); return pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60); }
   function dow(k) { var p = String(k).split('-'); return (new Date(+p[0], +p[1] - 1, +p[2]).getDay() + 6) % 7; } // 0 = lunes
@@ -1881,7 +1884,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   }
   async function sessionData(s) { try { return await aesOff(s.sk, s.box, 'consentia-sesion-1'); } catch (e) { return null; } }
   async function sessionSave() { var s = await aget('sesion'); if (!s || !acc.me) return; s.box = await aesOn(s.sk, { mk: acc.mk || '', grant: acc.grant || null }, 'consentia-sesion-1'); await aput('sesion', s); }
-  async function wipeMe(msg) { await adel('sesion'); await adel('yo'); await adel('piso'); acc.me = null; acc.grant = null; acc.mk = ''; acc.vac = null; acc.rec = null; acc.state = ''; acc.estado = null; acc.nNode = null; acc.waits = {}; acc.inicio = null; acc.msg = msg || ''; st.centers = []; st.loginAt = 0; st.mode = 'agenda'; render(); }
+  async function wipeMe(msg) { await adel('sesion'); await adel('yo'); await adel('piso'); acc.me = null; acc.grant = null; acc.mk = ''; acc.vac = null; acc.rec = null; acc.state = ''; acc.estado = null; acc.nNode = null; acc.waits = {}; acc.inicio = null; acc.msg = msg || ''; st.centers = []; st.loginAt = 0; st.mode = 'agenda'; xferKeep(); render(); } // (4.8.3) sin acceso: la dirección deja de llevarlo
 
   /* ---------- pedir acceso ---------- */
   async function requestAccess(name, pw) {
@@ -1919,6 +1922,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     acc.grant = grant; acc.state = 'activo'; acc.rec.state = 'activo'; acc.rec.req = null; acc.rec.code = '';
     acc.mk = grant.mk || ''; // (4.3.0) la llave de móviles solo la guarda quien manda órdenes: Control, Gestión de locales o quien pide sus vacaciones
     await aput('yo', acc.rec); await sessionSave(); st.loginAt = Date.now(); st.mode = 'agenda'; await refresh();
+    xferKeep(); if (iosSafari()) { INST.shown = false; setTimeout(function () { instCheck().catch(function () { }); }, 1500); } // (4.8.3)
   }
   // Entrar con la contraseña (después de los 7 días o al pulsar «Salir»).
   async function unlock(pw) {
@@ -1927,7 +1931,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     acc.rec = rec; acc.me = { id: rec.id, e: s.e, s: s.s }; acc.mk = inner.mk || ''; acc.state = rec.state; st.loginAt = s.at;
     try { if (window.PasswordCredential && navigator.credentials) navigator.credentials.store(new window.PasswordCredential({ id: 'Consentia Studio', name: rec.name || 'Consentia Studio', password: pw })).catch(function () { }); } catch (e) { }
     if (rec.state === 'pendiente') { render(); waitAnswer(); return; }
-    await loadGrant(); await refresh();
+    acc.xfer = false; await loadGrant(); await refresh(); xferKeep();
   }
   // Lo que puede ver (cifrado para este móvil en la rama «cs-accesos» de App). Si ya no está, se quita todo.
   async function loadGrant() {
@@ -1958,6 +1962,24 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     return false;
   }
   function dropHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+  // (4.8.3) iPhone: Safari y la app de la pantalla de inicio no comparten nada. Si ya ha entrado en Safari y DESPUÉS añade
+  // el icono, la app abría sin nada (la «Bienvenida» con el kit). Ahora, mientras está dentro en Safari, la dirección lleva
+  // su acceso (las claves de este móvil, CIFRADAS con su contraseña: lo mismo que guarda el móvil, sin el nombre ni nada
+  // más) y se quita el manifiesto para que el icono guarde esa dirección. Al abrir la app, entra con su contraseña. Vale
+  // 30 minutos (se renueva solo mientras Safari está abierto) y nunca sale del móvil: lo de detrás de «#» no se manda.
+  var XFER = { tok: '', at: 0 }, XFER_MS = 30 * 60e3;
+  function xferKeep() {
+    if (!iosSafari() || !acc.rec || !acc.rec.wrap || acc.rec.state !== 'activo') { if (XFER.tok) { XFER.tok = ''; var w0 = wanted(); try { history.replaceState(null, '', location.pathname + location.search + (w0 ? '#' + w0 : '')); } catch (e) { } } return; }
+    var ml = document.querySelector('link[rel="manifest"]'); if (ml) ml.remove();
+    if (!XFER.tok || Date.now() - XFER.at > 10 * 60e3) { XFER.at = Date.now(); XFER.tok = b64u(TE.encode(JSON.stringify({ v: 1, exp: Date.now() + XFER_MS, id: acc.rec.id, at: acc.rec.at, wrap: acc.rec.wrap }))); }
+    var w = wanted(); try { history.replaceState(null, '', location.pathname + location.search + '#' + (w ? w + '&' : '') + 't=' + XFER.tok); } catch (e) { }
+  }
+  function readXfer(h) {
+    var m = /(?:^#|&)t=([A-Za-z0-9_-]+)/.exec(String(h || '')); if (!m) return null;
+    try { var o = JSON.parse(TD.decode(unb64u(m[1]))); return o && o.v === 1 && /^[0-9a-f]{16}$/.test(o.id) && o.wrap && o.wrap.c && Date.now() < +o.exp ? o : null; } catch (e) { return null; }
+  }
+  setInterval(function () { if (!document.hidden) xferKeep(); }, 60e3);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { XFER.at = 0; xferKeep(); } }); // al volver a Safari, al día
   function v2On() { return !!(acc.me && acc.grant && acc.state === 'activo'); }
   function nivel() { return acc.grant ? acc.grant.nivel : ''; }
 
@@ -2071,7 +2093,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     var user = el('input', { type: 'text', name: 'username', autocomplete: 'username', value: (acc.rec && acc.rec.name) || 'Consentia Studio', class: 'pwUser', tabindex: '-1', 'aria-hidden': 'true', readonly: '' });
     var form = el('form', { id: 'entrada', autocomplete: 'on', on: { submit: async function (e) { e.preventDefault(); showErr(''); busyBtn(go, true, 'Abriendo…'); try { await unlock(document.getElementById('pw').value); } catch (err) { busyBtn(go, false); showErr(err.message); } } } },
       [user].concat(field('pw', 'Tu contraseña', 'password', 'Contraseña', 'current-password'), [go]));
-    card([el('div', { class: 'eyebrow', text: 'Consentia Studio' }), el('h1', { text: 'Hola de nuevo' }), el('p', { text: 'Escribe tu contraseña. Al entrar, este móvil la recuerda 7 días (hasta que pulses «Salir»).' }), form, errBox(),
+    card([el('div', { class: 'eyebrow', text: 'Consentia Studio' }), el('h1', { text: acc.xfer ? 'Ya casi está' : 'Hola de nuevo' }), acc.xfer ? el('div', { class: 'warn', id: 'desdeSafari', text: 'Tu acceso ha pasado de Safari a la app. Escribe tu contraseña (la misma que en Safari).' }) : null, el('p', { text: 'Escribe tu contraseña. Al entrar, este móvil la recuerda 7 días (hasta que pulses «Salir»).' }), form, errBox(),
       el('p', { class: 'lfoot' }, [el('button', { class: 'lnk', type: 'button', id: 'olvidar', text: 'Olvidar este móvil', on: { click: function () { if (confirm('Se borra de este móvil su acceso. Para volver a entrar habrá que pedirlo otra vez.')) wipeMe(''); } } })])]);
     setTimeout(function () { var i = document.getElementById('pw'); if (i) i.focus(); }, 50);
   }
@@ -2102,7 +2124,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   function screenEntry(card) {
     card([el('div', { class: 'eyebrow', text: 'Agenda y calculadora' }), el('h1', { text: 'Bienvenida' }),
       el('p', { id: 'escanea', text: 'Escanea el QR del local con la cámara del móvil para pedir acceso. El QR sale en el ordenador del local: Ajustes → Accesos a la app.' }),
-      iosApp() ? el('div', { class: 'warn', id: 'iphoneAyuda', text: '¿Pediste acceso desde Safari? Esta app no lo ve (en el iPhone no comparten nada). Sigue entrando por Safari, o borra este icono, escanea un QR nuevo del local y sigue los pasos que salen.' }) : null,
+      iosApp() ? el('div', { class: 'warn', id: 'iphoneAyuda', text: '¿Ya tienes acceso en Safari? Borra este icono, entra en Safari como siempre y, desde allí, vuelve a añadirla a la pantalla de inicio (Compartir → Añadir a pantalla de inicio): tu acceso pasará a la app.' }) : null,
       st.msg ? el('div', { class: 'warn', text: st.msg }) : null, st.fresh ? el('div', { class: 'warn', id: 'nueva', text: 'La página se ha actualizado (versión ' + st.fresh + ').' }) : null, errBox(),
       el('p', { class: 'lfoot kitLnk', id: 'accAyuda' }, [el('button', { class: 'lnk', type: 'button', id: 'conKit', text: 'Solo la empresaria: recuperar con el kit', on: { click: function () { acc.kit = true; acc.msg = ''; render(); } } })])]);
   }
@@ -2312,16 +2334,19 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   async function bootAcc() {
     if (!SC || !window.indexedDB || !cfg.repo) return false;
     var rec = await aget('yo'), inv = readInvite(location.hash);
+    var xf = readXfer(location.hash); // (4.8.3) el acceso que traía Safari (solo si este móvil no tiene ninguno)
+    if (!rec && xf) { rec = { v: 1, id: xf.id, at: xf.at || new Date().toISOString(), state: 'activo', name: '', code: '', req: null, wrap: xf.wrap }; await aput('yo', rec); acc.xfer = true; }
+    if (/(?:^#|&)t=/.test(String(location.hash || '')) && !iosSafari()) { var w1 = wanted(); try { history.replaceState(null, '', location.pathname + location.search + (w1 ? '#' + w1 : '')); } catch (e) { } }
     if (inv) { st.want = ''; if (!rec) { acc.inv = inv; if (iosSafari() && Date.now() < inv.exp) acc.iosFirst = true; else dropHash(); return true; } dropHash(); } // (4.7.7) iPhone: primero instalar
     if (!rec) return false;
-    acc.rec = rec; acc.state = rec.state;
+    acc.rec = rec; acc.state = rec.state; xferKeep(); // (4.8.3) también en «Hola de nuevo»: si añade el icono desde ahí, la app pide la contraseña
     var s = await aget('sesion');
     if (s && +s.at > 0 && Date.now() - s.at < SESSION_MS && Date.now() >= s.at && s.e && s.sk) {
       var data = await sessionData(s);
       if (data) { acc.me = { id: rec.id, e: s.e, s: s.s }; acc.mk = data.mk || ''; acc.grant = data.grant || null; st.loginAt = +s.at; }
     } else if (s) await adel('sesion');
     if (acc.me && acc.state === 'pendiente') { st.ready = true; render(); waitAnswer(); return 'listo'; }
-    if (acc.me && acc.state === 'activo' && acc.grant) { st.mode = 'agenda'; refresh(); return 'listo'; }
+    if (acc.me && acc.state === 'activo' && acc.grant) { st.mode = 'agenda'; refresh(); xferKeep(); return 'listo'; }
     return true;
   }
 
