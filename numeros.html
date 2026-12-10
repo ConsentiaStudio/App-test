@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="consentia-pagina" content="panel">
-<meta name="consentia-agenda-version" content="4.8.3">
-<meta name="consentia-agenda-firma" content="XKuUbO3ijyvB8GBqgezaVLfe2tnO1LQPNfyi7JipA0fyrIUIR1yACKVSLJ2Mt95FwuAEDrLaq3Z3rA2cT44ABw==">
+<meta name="consentia-agenda-version" content="4.9.1">
+<meta name="consentia-agenda-firma" content="1f77bnJJwHwzSYIRZvVmWoKWw5vmzsfpxsIyXaFQnBr9+UXIxU0WUBpI1rjdwTml+5WBs13+hvuuedxnPajcDw==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0Bl+OcCEURJOBZxZoEdN/VMNm5DZxvRudz8SQVHm0iI='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ef3o21zuYXw+lOD90sw5uo5/GUnBf69AUSH3qVrmJ5A='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -149,6 +149,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* (4.0.2) la rosquilla del equipo */
 .legend .ln{display:inline-block;width:16px;height:0;border-top:2px solid #a20f3b;margin-right:6px;vertical-align:3px}
 .loading{display:flex;align-items:center;gap:10px;color:var(--muted)}
+/* (4.9.0) mientras carga: su forma en gris */
+.loading.skN{display:block}.loading.skN::before{display:none}
+.sk{background:var(--line);border-radius:8px;position:relative;overflow:hidden}
+.sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:skShim 1.2s infinite}
+html[data-theme=oscuro] .sk::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
+@keyframes skShim{to{transform:translateX(100%)}}
+.skBars{display:flex;align-items:flex-end;gap:8px;height:150px}.skBars .sk{flex:1;border-radius:6px 6px 2px 2px}
+main.skIn{animation:skIn .3s ease-out}@keyframes skIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sk::after,main.skIn{animation:none}}
 .loading::before{content:"";width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (min-width:600px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -489,7 +498,9 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
   function draw() {
     if (!st.me) return;
     shell(); document.body.classList.add('embed'); var main = document.getElementById('main'); var h = '';
-    if (st.loading) { main.innerHTML = '<div class="card"><p class="loading">Cargando y descifrando…</p></div>'; return; }
+    // (4.9.0) Mientras llegan y se descifran: la forma de la pantalla en gris (recuadros y un gráfico) que brilla, no un texto
+    if (st.loading) { main.innerHTML = '<div class="loading skN" role="status" aria-label="Cargando y descifrando…"><div class="tiles">' + [0, 1, 2, 3].map(function () { return '<div class="sk" style="height:84px;border-radius:16px"></div>'; }).join('') + '</div><div class="card"><div class="sk" style="height:14px;width:45%;margin-bottom:16px"></div><div class="skBars">' + [40, 65, 52, 80, 58, 90, 70, 62, 76, 48, 85, 60].map(function (h) { return '<div class="sk" style="height:' + h + '%"></div>'; }).join('') + '</div></div><div class="card"><div class="sk" style="height:14px;width:35%;margin-bottom:14px"></div><div class="sk" style="height:46px;margin-bottom:8px"></div><div class="sk" style="height:46px"></div></div></div>'; st.wasSkel = true; return; }
+    if (st.wasSkel) { st.wasSkel = false; main.classList.remove('skIn'); void main.offsetWidth; main.classList.add('skIn'); }
     if (st.msg) h += '<div class="msg warn">' + esc(st.msg) + '</div>';
     var all = st.data || []; all.forEach(function (x, i) { x.color = COLORS[i % COLORS.length]; });
     var d = all.filter(function (x) { return x.dia || x.mes; }), bad = all.filter(function (x) { return !(x.dia || x.mes) && (x.notMine || x.error); });
