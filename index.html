@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="consentia-agenda-version" content="4.8.3">
-<meta name="consentia-agenda-firma" content="Tw8mPUtaYq1MmghQdTyOxd+GRRPljL7EATPFciXrpUwDmWXeledT3VSb2q2X+VAJ2QLAFYSf0szAz1enC7AzBw==">
+<meta name="consentia-agenda-version" content="4.9.1">
+<meta name="consentia-agenda-firma" content="Jqj34ZH7Yb20xxj1ZO6/CoaN5zIrcHSwqFuDar8E+INVD3XvCE25yaJD2BVfH0YQGkhGSsl7sEty3XpEXRUUDA==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-L9uXKPt1qVlZ/x5Sjk0EkUHILETZ/GJuga/vZ8JmFGU='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-gTlODWNGV/qSxxZIYOsj6duvL5n9Xjx/LCYyFTn3yyE=' 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-aRhxPyuImrvgPP37QG0w8MyRjTUE72WEJPSoYyHppWg='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +15,9 @@
 <!-- (4.2.2) El icono para la pantalla de inicio (la «C») y el manifiesto: los publica el programa junto a la página. -->
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<!-- (4.9.1) El manifiesto, solo fuera del iPhone. El iPhone lo lee al abrir la página y su «start_url» hacía que el icono
+     abriera la página de inicio SIN lo de detrás de «#» (la invitación o el acceso): quitarlo después ya no servía. -->
+<script>(function () { var u = navigator.userAgent; if (/iphone|ipad|ipod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return; var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); })();</script>
 <title>Consentía Studio</title>
 <!-- Consentía Studio · agenda y calculadora (solo consulta), para el móvil y para el ordenador.
      Las agendas y las listas de precios están cifradas: esta página las descarga de GitHub y las descifra AQUÍ,
@@ -311,6 +313,32 @@ main.wide .status{margin:6px 12px}
 .modes small:empty{display:none}
 @keyframes segOn{from{transform:scale(.96);box-shadow:none}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.modes button,.modes button.on.go{animation:none;transition:none}}
+/* (4.9.0) Movimiento: las ventanas de abajo se cierran deslizando; mientras carga, la forma de la pantalla en gris; el botón
+   que espera a internet se vuelve un círculo de carga (y un ✓); el total de la calculadora salta. Nada con «Reducir movimiento». */
+.sheet.drag{transition:none!important}
+.sheet.fling{transition:transform .26s cubic-bezier(.3,.6,.4,1)}
+.sheet.snap{transition:transform .42s cubic-bezier(.2,.9,.3,1.25)}
+.sk{background:var(--line);border-radius:8px;position:relative;overflow:hidden}
+.sk::after{content:'';position:absolute;top:0;bottom:0;left:0;right:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:skShim 1.2s infinite}
+html[data-theme=oscuro] .sk::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
+@keyframes skShim{to{transform:translateX(100%)}}
+.skAg{padding:10px 14px 0}.skCols{display:flex;gap:10px;padding:4px 0 12px 44px}.skCol{flex:1;display:flex;gap:8px;align-items:center}
+.skGrid{position:relative;height:430px}.skH{position:absolute;left:0;right:0;border-top:1px solid var(--line2)}.skH .sk{width:32px;height:9px;margin-top:6px}
+.skAp{position:absolute;border-radius:10px}
+.skCli{display:flex;flex-direction:column;gap:8px;margin-top:12px}.skCli>.sk{height:58px;border-radius:14px}
+.fadeIn{animation:fadeIn .3s ease-out both}@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}}
+button.mk{position:relative;transition:width .3s cubic-bezier(.4,0,.2,1),border-radius .3s,background .25s;color:transparent!important;margin-left:auto;margin-right:auto;padding-left:0!important;padding-right:0!important;overflow:hidden;white-space:nowrap}
+button.mk.mkBusy,button.mk.mkOk{border-radius:999px!important}
+button.mk.mkBusy::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:99px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:mkSp .8s linear infinite}
+@keyframes mkSp{to{transform:rotate(360deg)}}
+button.mk.mkOk{background:var(--good)!important}
+button.mk.mkOk::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:15px;margin:-10px 0 0 -4px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(.4);opacity:0;animation:mkOk .32s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes mkOk{to{transform:rotate(45deg) scale(1);opacity:1}}
+.cTotal b.bump{animation:totBump .42s cubic-bezier(.3,1.5,.5,1)}@keyframes totBump{30%{transform:scale(1.14)}}
+.cTotal b{display:inline-block;transform-origin:right center;position:relative}
+.cTotal b.rolling{color:transparent!important}.cTotal b.rolling::after{content:attr(data-roll);position:absolute;right:0;top:0;color:var(--pink)}
+.flyP{position:fixed;z-index:60;background:var(--pink);color:#fff;font-weight:900;font-size:13px;padding:5px 10px;border-radius:99px;pointer-events:none;box-shadow:0 4px 12px rgba(255,43,145,.4);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.sk::after,.fadeIn,button.mk,button.mk::after,.cTotal b.bump{animation:none!important;transition:none!important}.sheet.fling,.sheet.snap{transition:none}}
 body.has-modes .pA main:not(.wide),body.has-modes .pC{padding-bottom:calc(var(--mh) + 18px + env(safe-area-inset-bottom))}
 /* La calculadora. Sin título: arriba, tres pestañas como un control segmentado; debajo, lo que se puede añadir; y la
    cuenta, en una barra abajo que se abre al tocarla (en el ordenador, siempre a la vista debajo de la lista).
@@ -661,7 +689,8 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
 .instSheet h2{margin:12px 0 4px;font-size:20px}.instSheet .sub{color:var(--muted);font-size:13.5px;line-height:1.4;margin:0}
 .instSteps{text-align:left;margin-top:10px}.instStep{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.instStep:first-child{border-top:0}
 .instStep i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pinkSoft);color:var(--pink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}.instStep span{flex:1;font-size:14px;line-height:1.35}
-.sheet button.instGo{background:var(--solid)}.sheet button.instNo{background:transparent;color:var(--muted);margin-top:6px}
+.sheet button.instGo{background:var(--solid)}
+.pasarApp{display:flex;align-items:center;gap:10px;margin:8px 14px;padding:8px 8px 8px 12px;border:1px dashed var(--line3);border-radius:12px;font-size:13px;color:var(--muted)}.pasarApp span{flex:1}.pasarApp button{flex:none;border:0;border-radius:8px;background:var(--solid);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:9px 12px;white-space:nowrap}.pegaBox .accSubmit{margin-top:4px}.pegaBox{display:flex;flex-direction:column;gap:8px;margin:10px 0}.pegaBox textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line3);border-radius:12px;padding:10px;margin:6px 0 8px;background:var(--field);color:var(--ink)} /* (4.9.1) */.sheet button.instNo{background:transparent;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
@@ -839,7 +868,8 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     var steps = isIOS() ? [['Toca ', 'Compartir', ' abajo en Safari'], ['Elige ', 'Añadir a pantalla de inicio', ''], ['Toca ', 'Añadir', ' arriba a la derecha']]
       : INST.prompt ? [['Toca ', 'Instalar', ' aquí abajo'], ['Acepta en el aviso del móvil', '', ''], ['Ya la tienes en la pantalla de inicio', '', '']] : [['Toca el menú ', '⋮', ' de Chrome'], ['Elige ', 'Instalar aplicación', ''], ['Acepta', '', '']];
     sheet([el('div', { class: 'instSheet', id: 'instalar' }, [el('div', { class: 'instIco' }, [el('img', { src: 'icono-192.png', alt: '' })]), el('h2', { text: 'Instala la app' }),
-      el('p', { class: 'sub', text: 'Ábrela con un toque desde la pantalla de inicio, a pantalla completa.' + (isIOS() && acc.me ? ' Tu acceso pasa a la app: al abrirla, escribe tu contraseña (la misma).' : '') }),
+      el('p', { class: 'sub', text: 'Ábrela con un toque desde la pantalla de inicio, a pantalla completa.' + (isIOS() && acc.me ? ' Tu acceso pasa a la app: al abrirla, escribe tu contraseña (la misma). Si al abrirla te pide el QR, vuelve aquí, pulsa «Copiar mi acceso» y en la app «Pegar mi acceso».' : '') }),
+      isIOS() && acc.me ? copyBtn() : null,
       el('div', { class: 'instSteps' }, steps.map(function (x, i) { return el('div', { class: 'instStep' }, [el('i', { text: String(i + 1) }), el('span', {}, [x[0], x[1] ? el('b', { text: x[1] }) : null, x[2]])]); }))])],
       function (close) { return el('div', {}, [!isIOS() && INST.prompt ? el('button', { type: 'button', class: 'instGo', id: 'instalarYa', text: 'Instalar', on: { click: function () { var pr = INST.prompt; INST.prompt = null; close(); try { pr.prompt(); } catch (e) { } } } }) : null,
         el('button', { type: 'button', class: 'instNo', id: 'instalarNo', text: 'Ahora no', on: { click: function () { close(); instKv(Date.now() + 14 * 86400e3).catch(function () { }); } } })]); }, false);
@@ -931,6 +961,37 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     back.appendChild(el('div', { class: 'sheet' + (full ? ' full' : ''), id: 'ficha' }, (xTop ? [el('button', { id: 'cerrarFicha', class: 'shX', type: 'button', 'aria-label': 'Cerrar', title: 'Cerrar', on: { click: close } }, [svg(RB_ICONS.x)])] : []).concat(kids, [more ? more(close) : null, full || xTop ? null : el('button', { id: 'cerrarFicha', type: 'button', text: 'Cerrar', on: { click: close } })])));
     back.addEventListener('click', function (e) { if (e.target === back) close(); });
     document.body.appendChild(back);
+    if (!full) flingable(back, back.firstChild, close); // (4.9.0)
+  }
+  // (4.9.0) Cerrar deslizando: arrastrar la ventana hacia abajo (desde arriba, o con su contenido ya arriba del todo). Se cierra
+  // si se baja más de un tercio o con un gesto rápido aunque se mueva poco; si no, vuelve a su sitio. Con el dedo y con el ratón.
+  function reduceMotion() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function flingable(back, sh, close) {
+    if (!sh) return; var g = null;
+    var down = function (y, target) { if (sh.scrollTop > 0 || (target && target.closest && target.closest('input,select,textarea,.cChips,.ncIdx,[data-noswipe]'))) return; g = { y0: y, dy: 0, pts: [[Date.now(), y]], on: false }; };
+    var move = function (y, ev) { if (!g) return; var dy = y - g.y0; if (!g.on) { if (dy < 6) { if (dy < -6) g = null; return; } g.on = true; sh.classList.remove('fling', 'snap'); sh.classList.add('drag'); }
+      if (ev && ev.cancelable) ev.preventDefault(); g.dy = Math.max(0, dy); g.pts.push([Date.now(), y]); if (g.pts.length > 6) g.pts.shift();
+      sh.style.transform = 'translateY(' + g.dy + 'px)'; back.style.backgroundColor = 'rgba(17,17,19,' + (0.45 * Math.max(0, 1 - g.dy / (sh.offsetHeight || 400))).toFixed(3) + ')'; };
+    var up = function () { if (!g) return; var on = g.on, p = g.pts, dy = g.dy, v = 0; g = null; if (!on) return; sh.classList.remove('drag'); sh.dataset.dragged = '1'; setTimeout(function () { delete sh.dataset.dragged; }, 60);
+      if (p.length > 1) v = (p[p.length - 1][1] - p[0][1]) / Math.max(1, p[p.length - 1][0] - p[0][0]);
+      if (dy > (sh.offsetHeight || 400) / 3 || (v > 0.45 && dy > 8)) { if (reduceMotion()) return close(); sh.classList.add('fling'); sh.style.transform = 'translateY(105%)'; back.style.transition = 'background-color .26s'; back.style.backgroundColor = 'rgba(17,17,19,0)'; setTimeout(close, 240); }
+      else { back.style.backgroundColor = ''; sh.classList.add('snap'); sh.style.transform = ''; setTimeout(function () { sh.classList.remove('snap'); }, 450); } };
+    sh.addEventListener('touchstart', function (e) { if (e.touches.length === 1) down(e.touches[0].clientY, e.target); }, { passive: true });
+    sh.addEventListener('touchmove', function (e) { if (e.touches.length === 1) move(e.touches[0].clientY, e); }, { passive: false });
+    sh.addEventListener('touchend', up); sh.addEventListener('touchcancel', up);
+    sh.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { down(e.clientY, e.target); } });
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && g) move(e.clientY, e); });
+    window.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') up(); });
+    sh.addEventListener('click', function (e) { if (sh.dataset.dragged) { e.stopPropagation(); e.preventDefault(); delete sh.dataset.dragged; } }, true);
+  }
+  // (4.9.0) El botón que espera a internet: se vuelve un círculo de carga; ok() enseña un ✓ un momento; fail() lo deja como estaba.
+  function morph(b) {
+    if (!b) return { ok: function () { return Promise.resolve(); }, fail: function () { } };
+    var lbl = b.textContent, w = b.offsetWidth, h = b.offsetHeight || 48;
+    b.setAttribute('aria-busy', 'true'); b.setAttribute('disabled', ''); b.setAttribute('aria-label', lbl);
+    if (!reduceMotion() && w) { b.style.width = w + 'px'; b.classList.add('mk'); void b.offsetWidth; b.classList.add('mkBusy'); b.style.width = h + 'px'; } else { b.classList.add('mk', 'mkBusy'); }
+    var reset = function () { b.classList.remove('mk', 'mkBusy', 'mkOk'); b.style.width = ''; b.removeAttribute('aria-busy'); b.removeAttribute('disabled'); b.removeAttribute('aria-label'); };
+    return { ok: function () { b.classList.remove('mkBusy'); b.classList.add('mkOk'); return new Promise(function (r) { setTimeout(r, reduceMotion() ? 0 : 450); }); }, fail: reset };
   }
   // (4.7.2) La ficha de la cita, más clara: a la izquierda un cuadro (negro; rosa con el tema oscuro) con el día, la hora en
   // grande, hasta qué hora y cuánto dura; a la derecha la clienta (★ si es VIP), su teléfono sin las últimas cifras (si
@@ -988,6 +1049,9 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   // (4.7.5) Una cita ya cobrada (o hecha) se puede MOVER hacia delante (hoy o un día que venga): solo el día, la hora y con
   // quién; el cobro no cambia. Lo vuelve a comprobar el ordenador del local (lib/main/citas-movil.js).
   function canMove(a, d) { return nivel() === 'control' && d && d.full && d.$z && a && a.id && (a.st === 'c' || a.st === 'h'); }
+  async function citaSend(btn, close, op, args, okMsg) { // (4.9.0) el botón espera (círculo y ✓) y después se cierra
+    var m = morph(btn); try { var oid = await order(op, args); acc.waits[oid].cita = okMsg || 'Hecho.'; await m.ok(); close(); toast('Enviado: lo hace el ordenador del local en unos segundos.'); } catch (e) { m.fail(); toast(e.message || 'No se ha podido enviar.'); }
+  }
   async function citaOrder(op, args, okMsg) {
     try { var oid = await order(op, args); acc.waits[oid].cita = okMsg || 'Hecho.'; toast('Enviado: lo hace el ordenador del local en unos segundos.'); } catch (e) { toast(e.message || 'No se ha podido enviar.'); }
   }
@@ -1169,9 +1233,9 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
         if (!pick.length) return toast('Elige al menos un servicio.'); if (!day.value || !time.value) return toast('Elige el día y la hora (toca una hora libre o escribe otra).'); if (!empSel) return toast('Elige con quién.');
         var m = warn(); if (m.length && !confirm(m.join('\n') + '\n\n¿Guardarla igualmente?')) return;
         var nx = xTxt(), args = { zona: d.$z, emp: empSel, d: day.value, s: time.value, du: Math.round((+dur.value || 30) / 5) * 5, svc: pick, note: (note.value.trim() + (nx ? (note.value.trim() ? ' · ' : '') + 'Extras: ' + nx : '')).slice(0, 200) };
-        if (mover) { args.id = a.id; args.mover = 1; delete args.svc; close(); citaOrder('citaCambiar', args, 'Cita movida: la agenda se actualiza en unos segundos.'); }
-        else if (edit) { args.id = a.id; close(); citaOrder('citaCambiar', args, 'Cita cambiada: la agenda se actualiza en unos segundos.'); }
-        else { if (client) args.cid = client.id; else { args.name = nn.value.trim(); args.tel = nt.value.trim(); } close(); citaOrder('citaNueva', args, 'Cita dada: la agenda se actualiza en unos segundos.'); }
+        if (mover) { args.id = a.id; args.mover = 1; delete args.svc; await citaSend(giveB, close, 'citaCambiar', args, 'Cita movida: la agenda se actualiza en unos segundos.'); }
+        else if (edit) { args.id = a.id; await citaSend(giveB, close, 'citaCambiar', args, 'Cita cambiada: la agenda se actualiza en unos segundos.'); }
+        else { if (client) args.cid = client.id; else { args.name = nn.value.trim(); args.tel = nt.value.trim(); } await citaSend(giveB, close, 'citaNueva', args, 'Cita dada: la agenda se actualiza en unos segundos.'); }
       } } });
       inner.appendChild(el('div', { class: 'ncBarB' }, [backB, sigB, giveB]));
       navBtns = function () { var i = STEPS.indexOf(open), last = i === STEPS.length - 1; backB.style.display = i > 0 ? '' : 'none'; sigB.style.display = last ? 'none' : ''; giveB.style.display = last ? '' : 'none'; };
@@ -1286,8 +1350,23 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
       ticketBox.appendChild(el('div', { class: 'cDisc', id: 'descuento' }, [el('span', {}, ['Descuento', t.discount ? el('b', { text: '−' + money(t.discount) }) : null]),
         el('div', {}, [el('button', { type: 'button', class: st.disc < 0 || !calcData.discounts[st.disc] ? 'on' : '', 'data-disc': '-1', text: 'Sin descuento', on: { click: pick(-1) } })].concat(calcData.discounts.map(function (d, i) { return el('button', { type: 'button', class: i === st.disc ? 'on' : '', 'data-disc': String(i), text: txt(d.n, 60) + ' · ' + (+d.pct || 0) + '%', on: { click: pick(i) } }); })))]));
     }
-    totalBox.appendChild(el('span', {}, ['Total', n ? el('i', { text: String(n) }) : el('small', { text: 'toca un servicio o un extra' }), n ? svg(CHEV) : null])); totalBox.appendChild(el('b', { text: money(t.total) }));
+    var prevT = st.lastTot || 0; st.lastTot = t.total; var tbB = el('b', { text: money(t.total) });
+    totalBox.appendChild(el('span', {}, ['Total', n ? el('i', { text: String(n) }) : el('small', { text: 'toca un servicio o un extra' }), n ? svg(CHEV) : null])); totalBox.appendChild(tbB);
     totalBox.className = 'cTotal' + (flash ? ' flash' : ''); if (flash) { var tb = totalBox; setTimeout(function () { tb.className = 'cTotal'; }, 350); }
+    if (flash && t.total > prevT && !reduceMotion()) totJump(tbB, prevT, t.total); // (4.9.0)
+  }
+  // (4.9.0) El total salta: una pastilla con lo que se suma sale de donde se ha tocado y vuela al total; el total sube contando
+  // y da un pequeño salto. (Con «Reducir movimiento», el total cambia sin más.)
+  var lastTap = null; document.addEventListener('pointerdown', function (e) { lastTap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+  function totJump(b, from, to) {
+    // (el número de verdad está desde el principio; lo que cuenta se dibuja encima)
+    b.dataset.roll = money(from); b.classList.add('rolling');
+    var go = function () { var t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 420); k = 1 - Math.pow(1 - k, 3); b.dataset.roll = money(from + (to - from) * k); if (k < 1) requestAnimationFrame(f); else { b.classList.remove('rolling', 'bump'); void b.offsetWidth; b.classList.add('bump'); } })(t0); };
+    var r = b.getBoundingClientRect(); if (!lastTap || Date.now() - lastTap.t > 1500 || !r.width || !b.animate) return go();
+    var p = el('div', { class: 'flyP', text: '+' + money(to - from) }); document.body.appendChild(p);
+    var x0 = lastTap.x - 30, y0 = lastTap.y - 30, x1 = r.left + r.width / 2 - 30, y1 = r.top - 4;
+    var a = p.animate([{ transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(.6)', opacity: 0 }, { transform: 'translate(' + x0 + 'px,' + (y0 - 14) + 'px) scale(1)', opacity: 1, offset: 0.2 }, { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.7)', opacity: 0.9 }], { duration: 480, easing: 'cubic-bezier(.5,0,.3,1)' });
+    p.style.left = '0'; p.style.top = '0'; a.onfinish = function () { p.remove(); if (b.isConnected) go(); };
   }
   function xmPrice(a, x) {
     var fw = fewOf(a);
@@ -1677,7 +1756,8 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     var main = el('main');
     if (st.msg) main.appendChild(el('div', { class: 'warn', text: st.msg }));
     if (c && c.data && c.data.full && nivel() === 'control' && st.mode === 'agenda') setTimeout( /* (4.6.1) solo en la Agenda, no en la Calculadora */ function () { if (!document.getElementById('nuevaCita') && document.querySelector('main')) { var b = el('button', { id: 'nuevaCita', type: 'button', class: 'fabCita', text: '＋ Cita', title: 'Dar una cita', on: { click: function () { citaForm(c.data, null); } } }); document.body.appendChild(b); } }, 0);
-    if (!c) { main.appendChild(el('div', { class: 'none', text: st.loading ? 'Cargando…' : 'No hay agendas publicadas.' })); app.appendChild(main); return; }
+    if (!c) { main.appendChild(st.loading ? skelAgenda() : el('div', { class: 'none', text: 'No hay agendas publicadas.' })); app.appendChild(main); st.wasSkel = !!st.loading; return; } // (4.9.0) mientras carga, su forma
+    if (st.wasSkel) { st.wasSkel = false; main.classList.add('fadeIn'); }
     if (!c.data) {
       var oi = el('input', { type: 'password', placeholder: 'Contraseña de este centro' });
       main.appendChild(el('div', { class: 'warn' }, ['Esta agenda tiene otra contraseña (o se ha cambiado).', el('div', { class: 'other' }, [oi, el('button', { text: 'Abrir', on: { click: function () { login(oi.value); } } })])]));
@@ -1726,7 +1806,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
         main.appendChild(el('section', { class: 'emp' }, [el('h3', {}, [el('span', { class: 'dot', style: 'background:' + e.c }), e.n])].concat(items.map(function (i) { return i.node; }))));
       });
       if (!any) main.appendChild(el('div', { class: 'none', text: 'No hay citas este día.' }));
-      app.appendChild(main);
+      pasarFoot(main); app.appendChild(main); // (4.9.1)
     } else {
       /* ----- columnas: como la agenda del programa ----- */
       main.className = 'wide';
@@ -1764,7 +1844,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
         grid.appendChild(col);
       });
       var wrap = el('div', { class: 'gw', id: 'cuadro' }, [grid]); main.appendChild(wrap);
-      app.appendChild(main);
+      pasarFoot(main); app.appendChild(main); // (4.9.1)
       // El cuadro ocupa lo que queda de pantalla y se mueve dentro (las cabeceras y las horas se quedan fijas).
       // Al abrir un día se coloca en la hora de ahora (hoy) o donde empieza la jornada; al actualizar, no se mueve.
       fitGrid();
@@ -1922,7 +2002,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     acc.grant = grant; acc.state = 'activo'; acc.rec.state = 'activo'; acc.rec.req = null; acc.rec.code = '';
     acc.mk = grant.mk || ''; // (4.3.0) la llave de móviles solo la guarda quien manda órdenes: Control, Gestión de locales o quien pide sus vacaciones
     await aput('yo', acc.rec); await sessionSave(); st.loginAt = Date.now(); st.mode = 'agenda'; await refresh();
-    xferKeep(); if (iosSafari()) { INST.shown = false; setTimeout(function () { instCheck().catch(function () { }); }, 1500); } // (4.8.3)
+    xferKeep(); if (iosSafari()) { INST.shown = false; instKv(0).catch(function () { }); setTimeout(function () { instCheck().catch(function () { }); }, 1500); } // (4.8.3) · (4.9.1) recién aprobada: siempre, aunque antes dijera «Ahora no»
   }
   // Entrar con la contraseña (después de los 7 días o al pulsar «Salir»).
   async function unlock(pw) {
@@ -1973,6 +2053,21 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     var ml = document.querySelector('link[rel="manifest"]'); if (ml) ml.remove();
     if (!XFER.tok || Date.now() - XFER.at > 10 * 60e3) { XFER.at = Date.now(); XFER.tok = b64u(TE.encode(JSON.stringify({ v: 1, exp: Date.now() + XFER_MS, id: acc.rec.id, at: acc.rec.at, wrap: acc.rec.wrap }))); }
     var w = wanted(); try { history.replaceState(null, '', location.pathname + location.search + '#' + (w ? w + '&' : '') + 't=' + XFER.tok); } catch (e) { }
+  }
+  // (4.9.1) Por si el icono se crea sin la dirección: «Copiar mi acceso para la app» en Safari y «Pegar mi acceso» en la app.
+  // Lo copiado es lo mismo que va en la dirección (las claves cifradas con su contraseña) y vale 30 minutos.
+  function xferText() { XFER.at = 0; xferKeep(); return XFER.tok ? 'consentia-acceso:' + XFER.tok : ''; }
+  function pasarFoot(main) { if (iosSafari() && acc.me && acc.state === 'activo') main.insertBefore(el('div', { class: 'pasarApp', id: 'pasarApp' }, [el('span', { text: '¿La app del icono te pide el QR?' }), copyBtn()]), main.firstChild); } // (4.9.1) arriba de la agenda, en Safari del iPhone
+  function copyBtn() {
+    return el('button', { type: 'button', class: 'instGo', id: 'copiarAcceso', text: 'Copiar mi acceso', 'aria-label': 'Copiar mi acceso para la app', on: { click: async function () {
+      var t = xferText(); if (!t) return toast('Primero entra con tu contraseña.');
+      try { await navigator.clipboard.writeText(t); toast('Copiado. Abre la app del icono y pulsa «Pegar mi acceso» (vale 30 minutos).'); } catch (e) { toast('No se ha podido copiar. Vuelve a intentarlo.'); } } } });
+  }
+  async function pasteXfer(txt) {
+    var m = /consentia-acceso:([A-Za-z0-9_-]+)/.exec(String(txt || '')), xf = m ? readXfer('#t=' + m[1]) : null;
+    if (!xf) throw new Error(m ? 'Ese acceso ha caducado (vale 30 minutos). Vuelve a copiarlo en Safari.' : 'No es un acceso copiado de Safari. En Safari, entra y pulsa «Copiar mi acceso».');
+    var rec = { v: 1, id: xf.id, at: xf.at || new Date().toISOString(), state: 'activo', name: '', code: '', req: null, wrap: xf.wrap };
+    await aput('yo', rec); acc.rec = rec; acc.state = 'activo'; acc.xfer = true; acc.msg = ''; render();
   }
   function readXfer(h) {
     var m = /(?:^#|&)t=([A-Za-z0-9_-]+)/.exec(String(h || '')); if (!m) return null;
@@ -2058,7 +2153,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   function errBox() { return el('div', { class: 'bad', id: 'accMsg', text: acc.msg || '', style: acc.msg ? '' : 'display:none' }); }
   // (sin volver a pintar: lo escrito en el formulario se queda)
   function showErr(m) { acc.msg = m || ''; var b = document.getElementById('accMsg'); if (!b) return render(); b.textContent = acc.msg; b.style.display = acc.msg ? '' : 'none'; }
-  function busyBtn(b, on, t) { if (!b) return; if (on) { b.dataset.t = b.textContent; b.textContent = t; b.setAttribute('disabled', ''); } else { b.textContent = b.dataset.t || b.textContent; b.removeAttribute('disabled'); } }
+  function busyBtn(b, on, t) { if (!b) return; if (on) { b._mk = morph(b); b.title = t || ''; } else if (b._mk) { b._mk.fail(); b._mk = null; b.removeAttribute('title'); } } // (4.9.0) el botón se vuelve el círculo de carga
   function screenRequest(card) {
     var go = el('button', { id: 'pedir', type: 'submit', text: 'Solicitar acceso' });
     var form = el('form', { id: 'solicitud', autocomplete: 'on', on: { submit: async function (e) {
@@ -2124,7 +2219,11 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   function screenEntry(card) {
     card([el('div', { class: 'eyebrow', text: 'Agenda y calculadora' }), el('h1', { text: 'Bienvenida' }),
       el('p', { id: 'escanea', text: 'Escanea el QR del local con la cámara del móvil para pedir acceso. El QR sale en el ordenador del local: Ajustes → Accesos a la app.' }),
-      iosApp() ? el('div', { class: 'warn', id: 'iphoneAyuda', text: '¿Ya tienes acceso en Safari? Borra este icono, entra en Safari como siempre y, desde allí, vuelve a añadirla a la pantalla de inicio (Compartir → Añadir a pantalla de inicio): tu acceso pasará a la app.' }) : null,
+      iosApp() ? el('div', { class: 'warn', id: 'iphoneAyuda' }, [el('b', { text: '¿Ya tienes acceso en Safari? ' }), 'Ábrela en Safari, entra con tu contraseña y pulsa «Copiar mi acceso» (arriba en la agenda). Vuelve aquí y pulsa «Pegar mi acceso».']) : null,
+      iosApp() ? el('div', { class: 'pegaBox' }, [el('button', { type: 'button', class: 'accSubmit', id: 'pegarAcceso', text: 'Pegar mi acceso', on: { click: async function () { showErr(''); var t = ''; try { t = await navigator.clipboard.readText(); } catch (e) { }
+        if (!t) { var b = document.getElementById('pegaManual'); if (b) { b.hidden = false; b.querySelector('textarea').focus(); } return; } try { await pasteXfer(t); } catch (e) { showErr(e.message); } } } }),
+        el('div', { id: 'pegaManual', hidden: '' }, [el('p', { class: 'sub', text: 'Mantén el dedo en el recuadro, toca «Pegar» y después «Usar».' }), el('textarea', { id: 'accesoPegado', rows: '3', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }),
+          el('button', { type: 'button', class: 'accSubmit', id: 'usarAcceso', text: 'Usar', on: { click: async function () { showErr(''); try { await pasteXfer(document.getElementById('accesoPegado').value); } catch (e) { showErr(e.message); } } } })])]) : null,
       st.msg ? el('div', { class: 'warn', text: st.msg }) : null, st.fresh ? el('div', { class: 'warn', id: 'nueva', text: 'La página se ha actualizado (versión ' + st.fresh + ').' }) : null, errBox(),
       el('p', { class: 'lfoot kitLnk', id: 'accAyuda' }, [el('button', { class: 'lnk', type: 'button', id: 'conKit', text: 'Solo la empresaria: recuperar con el kit', on: { click: function () { acc.kit = true; acc.msg = ''; render(); } } })])]);
   }
@@ -2160,7 +2259,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     sheet([el('div', { class: 'h', text: (acc.grant.emp && acc.grant.emp.name) || '' }), el('h2', { text: 'Mis vacaciones' }), list, el('h3', { text: 'Pedir vacaciones' }), form], function (close) {
       return el('div', { class: 'row' }, [el('button', { type: 'button', id: 'pedirVac', text: 'Pedir', on: { click: async function () {
         var a = d1.value, b = d2.value || d1.value; if (!a) return toast('Elige desde qué día.'); if (b < a) return toast('El último día va después del primero.'); if (a < today()) return toast('Las vacaciones se piden de hoy en adelante.');
-        try { await order('vacaciones', { from: a, to: b, note: nt.value.trim().slice(0, 300) }); close(); toast('Enviado: lo apunta el ordenador de tu local en unos segundos.'); } catch (e) { toast(e.message); }
+        var m = morph(document.getElementById('pedirVac')); try { await order('vacaciones', { from: a, to: b, note: nt.value.trim().slice(0, 300) }); await m.ok(); close(); toast('Enviado: lo apunta el ordenador de tu local en unos segundos.'); } catch (e) { m.fail(); toast(e.message); } // (4.9.0)
       } } })]);
     });
     var v = await loadVac(); list.innerHTML = '';
@@ -2175,10 +2274,18 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   /* ---------- Números (la página de los números, dentro) ---------- */
   // (4.6.2) Clientas del local: buscar por nombre o por el principio del teléfono y ver sus citas («¿cuándo tengo la
   // siguiente?»). El teléfono llega sin las 4 últimas cifras. Con Control total, «＋ Darle cita» abre la cita ya con ella.
+  // (4.9.0) Mientras llega la agenda: su forma en gris (dos trabajadoras, las horas y unas citas) que brilla, en vez de «Cargando…»
+  function skelAgenda() {
+    var g = el('div', { class: 'skGrid' }), i;
+    for (i = 0; i < 7; i++) g.appendChild(el('div', { class: 'skH', style: 'top:' + (i * 64) + 'px' }, [el('div', { class: 'sk' })]));
+    [[0, 30, 64], [1, 10, 90], [0, 190, 48], [1, 250, 110], [0, 320, 70]].forEach(function (a) { g.appendChild(el('div', { class: 'sk skAp', style: 'top:' + a[1] + 'px;height:' + a[2] + 'px;left:calc(44px + ' + a[0] + ' * (100% - 44px) / 2);width:calc((100% - 44px) / 2 - 8px)' })); });
+    var col = function () { return el('div', { class: 'skCol' }, [el('div', { class: 'sk', style: 'width:28px;height:28px;border-radius:99px;flex:none' }), el('div', { style: 'flex:1' }, [el('div', { class: 'sk', style: 'height:11px;width:60%;margin-bottom:6px' }), el('div', { class: 'sk', style: 'height:8px;width:80%' })])]); };
+    return el('div', { class: 'skAg', id: 'cargando', role: 'status', 'aria-label': 'Cargando…' }, [el('div', { class: 'skCols' }, [col(), col()]), g]);
+  }
   function cliNorm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function renderClientas(root, c) {
     var k = c && c.cli; var box = el('div', { class: 'accPage', id: 'clientas' }); root.appendChild(box);
-    if (!c) { box.appendChild(el('p', { class: 'sub', text: st.loading ? 'Cargando…' : 'No hay agendas publicadas.' })); return; }
+    if (!c) { box.appendChild(st.loading ? el('div', { class: 'skCli', id: 'cargando', 'aria-label': 'Cargando…' }, [0, 1, 2, 3, 4, 5].map(function () { return el('div', { class: 'sk' }); })) : el('p', { class: 'sub', text: 'No hay agendas publicadas.' })); return; } // (4.9.0)
     if (!k) { box.appendChild(el('p', { class: 'sub', text: 'Todavía no han llegado las clientas de este local: el ordenador las publica en unos minutos (con la versión 4.6.2 o más nueva).' })); return; }
     var t0 = today(), byC = {}; (k.citas || []).forEach(function (x) { (byC[x.c] = byC[x.c] || []).push(x); });
     var nextOf = function (id) { return (byC[id] || []).filter(function (x) { return !x.st && x.d >= t0; })[0] || null; };
