@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="consentia-agenda-version" content="4.9.3">
-<meta name="consentia-agenda-firma" content="d9A5vdz7cHVcR4rylYH3/4pLsWi31Yh8DRGGZ15d7Pd2zz+Rgyv/a1c7Uw+ECyVh8SK+qIcti2umnzbWAaewDw==">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="consentia-agenda-version" content="4.9.4">
+<meta name="consentia-agenda-firma" content="23inRHEH4MlcyE73JaVs7ubFX0lfK9EgWNncv7+E+XO4/UDmQLP21mFdV/C2bgUKWycjsXXXgX961TzRtFigBA==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-gTlODWNGV/qSxxZIYOsj6duvL5n9Xjx/LCYyFTn3yyE=' 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-aRhxPyuImrvgPP37QG0w8MyRjTUE72WEJPSoYyHppWg='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tHZeuWj6p/kzz0dotqU4M3X0yXEu6+1KtyrMM22/usY=' 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-fSUpm/ayoM7Dm8CCDWcce/VD3pihWCfz0XZHb9HZTGQ='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,7 +17,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
 <!-- (4.9.1) El manifiesto, solo fuera del iPhone. El iPhone lo lee al abrir la página y su «start_url» hacía que el icono
      abriera la página de inicio SIN lo de detrás de «#» (la invitación o el acceso): quitarlo después ya no servía. -->
-<script>(function () { var u = navigator.userAgent; if (/iphone|ipad|ipod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return; var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); })();</script>
+<script>
+try { ['gesturestart', 'gesturechange'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); }); } catch (e) { } // (4.9.4) sin zoom en el iPhone
+(function () { var u = navigator.userAgent; if (/iphone|ipad|ipod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return; var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); })();</script>
 <title>Consentía Studio</title>
 <!-- Consentía Studio · agenda y calculadora (solo consulta), para el móvil y para el ordenador.
      Las agendas y las listas de precios están cifradas: esta página las descarga de GitHub y las descifra AQUÍ,
@@ -28,6 +30,9 @@
      entra con SU contraseña: la agenda llega cifrada para ese móvil. Pestañas según lo que puede ver: Agenda y
      Calculadora; además Números; además Control (aprobar, quitar, llaves, añadir un ordenador). (4.2.2) Sin «Inicio». -->
 <style>
+/* (4.9.4) Sin zoom: ni pellizcando ni con doble toque (en el iPhone, además, gesturestart) */
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 :root{--ink:#111113;--pink:#ff2b91;--muted:#6b6b72;--line:#ececef;--bg:#ffffff;--good:#1d8a4a;
   /* (4.7.0) Tema claro (de fábrica) y oscuro: los colores van en variables; html[data-theme=oscuro] las cambia. */
   --page:#ffffff;--card:#ffffff;--field:#f5f5f7;--line2:#f1f1f3;--line3:#d4d4da;--ink2:#3f3f46;--solid:#111113;--pinkSoft:#fff0f7;--bar:rgba(255,255,255,.94);--shadow:rgba(17,17,19,.12);color-scheme:light}
@@ -51,8 +56,8 @@ body:has(.sheetBack) .fabCita{display:none}
 .sheet .nc{padding-bottom:4px}
 /* (4.6.2) Clientas (Control total y Gestión de locales) */
 #clientas{padding:12px 14px 120px}
+#clientas .cliSearchW{margin:0 -16px} /* (4.9.4) el buscador, del mismo ancho y en el mismo sitio que el de la calculadora */
 .cliTop small{display:block;color:var(--muted);font-size:12.5px;margin:8px 2px 10px}
-.cliQ{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;background:var(--card);outline:none}.cliQ:focus{border-color:var(--pink)}
 .cliHint{color:var(--muted);font-size:12.5px;margin:12px 2px 6px}
 .cliList{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .cliItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit;color:var(--ink)}
@@ -195,6 +200,9 @@ main{padding:10px 12px 40px;max-width:720px;margin:0 auto}
 .it .offTag{display:block;width:fit-content}
 .sheet .apNote{display:inline-block;white-space:pre-line;font-size:13px;padding:4px 8px;max-width:100%;margin:4px 0}
 .offTag{display:inline-block;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;background:#fff4d6;color:#7a5600;padding:0 5px;margin:1px 0}
+.gcol .nOpenEv{position:absolute;left:2px;right:2px;z-index:1;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(98,80,214,.26) 0 8px,rgba(98,80,214,.12) 8px 16px);border:1px solid rgba(98,80,214,.45);display:flex;justify-content:center;align-items:flex-start}
+.gcol .nOpenEv span{position:sticky;top:40%;margin-top:120px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;background:#6250d6;color:#fff;padding:3px 9px;white-space:nowrap}
+.gh small.cl.nOpen{background:#6250d6} /* (4.9.4) */
 .gcol .bk.vac{background:repeating-linear-gradient(135deg,#0e7c6b 0 7px,#11907c 7px 14px);border-color:#0b5f52}.gcol .bk.vac span{background:#0b5f52}
 .gh small.cl.vac{background:#0e7c6b}.it.blk.vac{background:repeating-linear-gradient(135deg,#0e7c6b 0 7px,#11907c 7px 14px)}
 .it.paid{background:var(--bg)}.tag.x{background:#eee;color:#555}.tag.n{background:#fde4ec;color:#a3164c}
@@ -522,6 +530,8 @@ body.has-modes .pA main:not(.wide),body.has-modes .pC{padding-bottom:calc(var(--
 /* (4.7.3) ficha de la cita */
 .sheet:has(> .shX){position:relative}.sheet:has(> .shX) .apWho{padding-right:30px}
 .sheet .shX{position:absolute;top:8px;right:8px;margin:0;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--field);color:var(--ink);display:grid;place-items:center;z-index:3}
+.sheet .devBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.sheet .devBtns button{margin-top:0} /* (4.9.4) */
+.accRow small.visto{color:var(--ink)}.accRow small.visto.no{color:var(--muted)}.sheet .vistoS{font-weight:700;margin-top:-4px}
 .sheet .shX svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .apHero b.apDia{font-size:20px}.apHero b{font-size:20px}
 html[data-theme=oscuro] .apHero{background:#fff;color:#111113}html[data-theme=oscuro] .apHero em{background:rgba(17,17,19,.1)}
@@ -611,7 +621,6 @@ header .tabs button.on{background:var(--solid);border-color:var(--solid);color:#
 .cliItem{border:0;border-radius:0;border-top:1px solid var(--line2);background:var(--card);padding:12px 14px;gap:12px}
 .cliItem:first-of-type{border-top:0}
 .cliAv{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--pinkSoft);color:var(--pink)}
-.cliQ{background:var(--field);color:var(--ink);border-color:var(--line)}
 .cliHint{margin:10px 14px}
 .cliCita{background:var(--card);border-color:var(--line)}
 /* Apariencia */
@@ -1592,6 +1601,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     st.loading = true; render();
     try {
       await loadGrant(); if (!v2On()) { st.loading = false; st.ready = true; return render(); } // (lo que puede ver este móvil, o si se lo han quitado)
+      pingVisto(); // (4.9.4) «último uso», sin esperar
       var prev = {}, out = [], ls = myLocales();
       st.lastCheck = new Date().toISOString();
       st.centers.forEach(function (c) { prev[c.key] = c; });
@@ -1795,6 +1805,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
       var any = false;
       emps.forEach(function (e) {
         var mine = mineOf(e), bl = blocksOf(e);
+        if (bl.some(function (b) { return b.v && (b.all || (String(b.from).slice(0, 10) < day && String(b.to).slice(0, 10) > day)); })) bl = bl.filter(function (b) { return b.v || !b.emp; }); // (4.9.4) de vacaciones: solo eso
         if (!mine.length && !bl.length) return; any = true;
         var items = [];
         bl.forEach(function (b) { var s = String(b.from).slice(0, 10) < day || b.all ? '' : String(b.from).slice(11, 16), t = String(b.to).slice(0, 10) > day || b.all ? '' : String(b.to).slice(11, 16); items.push({ k: s || '00:00', node: el('div', { class: 'it blk' + (b.v ? ' vac' : '') }, [el('div', { class: 'h', text: s && t ? s + '–' + t : 'Todo el día' }), el('div', { class: 'w' }, [el('b', { text: txt(b.r, 60) })])]) }); });
@@ -1817,12 +1828,14 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
       var items = live.map(function (ap) { var s = mins(ap.s), e = mins(ap.e); if (e <= s) e = 1440; a = Math.min(a, s); z = Math.max(z, e); return { a: ap, s: s, e: e, lane: 0, lanes: 1 }; });
       var a0 = Math.max(0, Math.floor(a / 60) * 60), a1 = Math.min(1440, Math.max(a0 + 60, Math.ceil(z / 60) * 60)), H = (a1 - a0) * PX;
       var nowMin = day === today() ? new Date().getHours() * 60 + new Date().getMinutes() : -1;
+      var notOpen = !!(d.ou && day.slice(0, 7) > d.ou) && !dayClosed(d, day); // (4.9.4) mes sin abrir: en grande en todas las columnas
       var grid = el('div', { class: 'g', style: 'grid-template-columns:' + TIME_W + 'px repeat(' + emps.length + ',minmax(' + COL_W + 'px,1fr))' }, [el('div', { class: 'gc' })]);
       emps.forEach(function (e) {
         var bl = blocksOf(e), from = e.r && e.r.length ? e.r[0][0] : a0, to = e.r && e.r.length ? e.r[e.r.length - 1][1] : a1;
         // Día cerrado para ella (vacaciones, festivo…): el motivo arriba, en su columna.
-        var closed = bl.filter(function (b) { var f = String(b.from), t = String(b.to); return b.all || ((f.slice(0, 10) < day || mins(f.slice(11, 16)) <= from) && (t.slice(0, 10) > day || (mins(t.slice(11, 16)) || 1440) >= to)); })[0];
-        var sub = closed ? el('small', { class: 'cl' + (closed.v ? ' vac' : ''), text: txt(closed.r, 60) || 'Cerrado' }) : e.r ? el('small', { text: e.r.length ? e.r.map(function (x) { return hm(x[0]) + '–' + hm(x[1]); }).join(' · ') : 'No trabaja' }) : null;
+        var closed = bl.filter(function (b) { var f = String(b.from), t = String(b.to); return b.all || ((f.slice(0, 10) < day || mins(f.slice(11, 16)) <= from) && (t.slice(0, 10) > day || (mins(t.slice(11, 16)) || 1440) >= to)); })
+          .sort(function (x, y) { var r = function (b) { return b.v ? 0 : b.all ? 1 : /^comida$/i.test(b.r || '') ? 3 : 2; }; return r(x) - r(y); })[0]; // (4.9.4) primero las vacaciones
+        var sub = !closed && notOpen ? el('small', { class: 'cl nOpen', text: 'Sin abrir' }) : closed ? el('small', { class: 'cl' + (closed.v ? ' vac' : ''), text: txt(closed.r, 60) || 'Cerrado' }) : e.r ? el('small', { text: e.r.length ? e.r.map(function (x) { return hm(x[0]) + '–' + hm(x[1]); }).join(' · ') : 'No trabaja' }) : null;
         grid.appendChild(el('div', { class: 'gh' }, [el('span', { class: 'dot av', 'aria-hidden': 'true', 'data-i': String(e.n || '?').trim().charAt(0).toUpperCase(), style: 'background:' + tint(e.c, 0.18) + ';color:' + e.c }), /* (4.7.0) la inicial en su color */ el('div', {}, [el('b', { text: e.n }), sub])]));
       });
       var times = el('div', { class: 'gt', style: 'height:' + H + 'px' }); for (var m = a0; m <= a1; m += 60) times.appendChild(el('span', { style: 'top:' + (m - a0) * PX + 'px', text: m === 1440 ? '24:00' : hm(m) })); grid.appendChild(times);
@@ -1831,8 +1844,11 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
         for (var m = a0; m < a1; m += 30) col.appendChild(el('div', { class: 'ln' + (m % 60 ? '' : ' hr'), style: 'top:' + (m - a0) * PX + 'px' }));
         // Fuera de su horario, a rayas claras.
         if (e.r) { var cur = a0; e.r.forEach(function (x) { if (x[0] > cur) col.appendChild(el('div', { class: 'off', style: 'top:' + (cur - a0) * PX + 'px;height:' + (Math.min(x[0], a1) - cur) * PX + 'px' })); cur = Math.max(cur, x[1]); }); if (cur < a1) col.appendChild(el('div', { class: 'off', style: 'top:' + (cur - a0) * PX + 'px;height:' + (a1 - cur) * PX + 'px' })); }
-        // Bloqueos (comida, vacaciones, centro cerrado…), en negro a rayas con su motivo.
-        blocksOf(e).forEach(function (b) { var sp = blockSpan(b, day, a0, a1); if (sp[1] <= sp[0]) return; var why = txt(b.r, 60) || 'Cerrado';
+        if (notOpen) col.appendChild(el('div', { class: 'nOpenEv', style: 'top:0;height:' + H + 'px' }, [el('span', { text: 'Sin abrir' })]));
+        // Bloqueos (comida, vacaciones, centro cerrado…), en negro a rayas con su motivo. (4.9.4) Con vacaciones todo el día,
+        // solo las vacaciones (no la comida de ese día).
+        var vacAll = blocksOf(e).some(function (b) { return b.v && (b.all || (String(b.from).slice(0, 10) < day && String(b.to).slice(0, 10) > day)); });
+        blocksOf(e).filter(function (b) { return !vacAll || b.v || !b.emp; }).forEach(function (b) { var sp = blockSpan(b, day, a0, a1); if (sp[1] <= sp[0]) return; var why = txt(b.r, 60) || 'Cerrado';
           col.appendChild(el('div', { class: 'bk' + (b.v ? ' vac' : ''), style: 'top:' + (sp[0] - a0) * PX + 'px;height:' + (sp[1] - sp[0]) * PX + 'px', on: { click: function () { sheet([el('div', { class: 'h', text: sp[0] === a0 && sp[1] === a1 ? 'Todo el día' : hm(sp[0]) + '–' + hm(sp[1]) }), el('h2', { text: why }), el('div', { class: 'who', text: b.emp ? e.n : 'Todo el centro' })]); } } }, [el('span', { text: why })])); });
         lanes(items.filter(function (it) { return e.id === '__sin' ? !it.a.emp || !known[it.a.emp] : it.a.emp === e.id; })).forEach(function (it) {
           var ac = apColor(it.a, e, d), done = ac.done, pc = ac.pc;
@@ -1964,7 +1980,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   }
   async function sessionData(s) { try { return await aesOff(s.sk, s.box, 'consentia-sesion-1'); } catch (e) { return null; } }
   async function sessionSave() { var s = await aget('sesion'); if (!s || !acc.me) return; s.box = await aesOn(s.sk, { mk: acc.mk || '', grant: acc.grant || null }, 'consentia-sesion-1'); await aput('sesion', s); }
-  async function wipeMe(msg) { await adel('sesion'); await adel('yo'); await adel('piso'); acc.me = null; acc.grant = null; acc.mk = ''; acc.vac = null; acc.rec = null; acc.state = ''; acc.estado = null; acc.nNode = null; acc.waits = {}; acc.inicio = null; acc.msg = msg || ''; st.centers = []; st.loginAt = 0; st.mode = 'agenda'; xferKeep(); render(); } // (4.8.3) sin acceso: la dirección deja de llevarlo
+  async function wipeMe(msg) { await adel('sesion'); await adel('yo'); await adel('piso'); await adel('visto'); /* (4.9.4) */ acc.me = null; acc.grant = null; acc.mk = ''; acc.vac = null; acc.rec = null; acc.state = ''; acc.estado = null; acc.nNode = null; acc.waits = {}; acc.inicio = null; acc.msg = msg || ''; st.centers = []; st.loginAt = 0; st.mode = 'agenda'; xferKeep(); render(); } // (4.8.3) sin acceso: la dirección deja de llevarlo
 
   /* ---------- pedir acceso ---------- */
   async function requestAccess(name, pw) {
@@ -2100,6 +2116,16 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   }
 
   /* ---------- órdenes de Control ---------- */
+  // (4.9.4) «Último uso» para Control: al abrir la app (como mucho una vez cada hora), un archivo pequeño en Accesos, cifrado
+  // para la empresa y firmado por este móvil, con la hora. Solo si este móvil ya puede escribir allí (Control, Gestión o
+  // ligado a una persona del equipo); si no, en Control sale «Sin dato».
+  async function pingVisto() {
+    try { var g = acc.grant; if (!g || !acc.mk || !g.acc || !g.accRepo || !acc.me || !acc.me.s) return;
+      var last = +((await aget('visto')) || 0), now = Date.now(); if (now >= last && now - last < 3600e3) return; await aput('visto', now);
+      var env = await sealEnv({ dev: acc.me.id, at: now }, { kid: 'accesos', x: g.acc.x, y: g.acc.y }, '-', 'visto');
+      await accPut(g.accRepo, 'u/' + hex(8) + '.json', { v: 1, env: env, sig: await signText(env, acc.me.s) }, acc.mk);
+    } catch (e) { /* (si no hay red, a la siguiente) */ }
+  }
   async function order(op, args) {
     var g = acc.grant; if (!g || !acc.mk || !g.acc || !g.accRepo) throw new Error('Este móvil no tiene Control total.');
     var oid = hex(8);
@@ -2289,7 +2315,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     if (!k) { box.appendChild(el('p', { class: 'sub', text: 'Todavía no han llegado las clientas de este local: el ordenador las publica en unos minutos (con la versión 4.6.2 o más nueva).' })); return; }
     var t0 = today(), byC = {}; (k.citas || []).forEach(function (x) { (byC[x.c] = byC[x.c] || []).push(x); });
     var nextOf = function (id) { return (byC[id] || []).filter(function (x) { return !x.st && x.d >= t0; })[0] || null; };
-    var q = el('input', { type: 'search', id: 'cliBuscar', class: 'cliQ', placeholder: 'Buscar por nombre o teléfono', autocomplete: 'off', value: st.cliQ || '' });
+    var q = el('input', { type: 'search', id: 'cliBuscar', class: 'cSearch', placeholder: 'Buscar por nombre o teléfono', autocomplete: 'off', value: st.cliQ || '' }); /* (4.9.4) el mismo buscador que la calculadora */
     var list = el('div', { class: 'cliList', id: 'cliLista' });
     var draw = function () {
       list.innerHTML = ''; var v = cliNorm(q.value.trim()), dg = v.replace(/\D/g, ''), out;
@@ -2305,7 +2331,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     q.addEventListener('input', function () { st.cliQ = q.value; draw(); });
     // (4.7.2) El título ya está arriba: aquí, debajo del buscador, el local, cuántas son, las VIP y cuándo se actualizó.
     var nv = k.clients.filter(function (x) { return x[3]; }).length;
-    box.appendChild(q); box.appendChild(el('div', { class: 'cliTop', id: 'cliResumen' }, [el('small', { text: (c.data ? txt(c.data.center.l || c.data.center.n, 60) + ' · ' : '') + k.clients.length + (k.clients.length === 1 ? ' clienta' : ' clientas') + (nv ? ' · ' + nv + ' VIP' : '') + ' · actualizado ' + ago(k.at) })])); box.appendChild(list); draw();
+    box.appendChild(el('div', { class: 'cSearchW cliSearchW' }, [q])); box.appendChild(el('div', { class: 'cliTop', id: 'cliResumen' }, [el('small', { text: (c.data ? txt(c.data.center.l || c.data.center.n, 60) + ' · ' : '') + k.clients.length + (k.clients.length === 1 ? ' clienta' : ' clientas') + (nv ? ' · ' + nv + ' VIP' : '') + ' · actualizado ' + ago(k.at) })])); box.appendChild(list); draw();
   }
   function shortDay(k) { var p = String(k).split('-'); return ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'][dow(k)] + ' ' + (+p[2]) + ' ' + MESES[+p[1] - 1].slice(0, 3) + (p[0] !== today().slice(0, 4) ? ' ' + p[0] : ''); }
   // (4.7.1) A pantalla completa: arriba la ✕ con su nombre (★ si es VIP) y su teléfono; abajo «Cerrar» y, con Control total,
@@ -2379,7 +2405,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     }
     if (acc.ctab === 'mov') {
       var list = el('div', { class: 'accCard' }); e.dispositivos.filter(function (d) { return !d.revokedAt; }).forEach(function (d) {
-        list.appendChild(el('button', { class: 'accRow accItem', type: 'button', 'data-mov': d.id, on: { click: function () { devSheet(d); } } }, [el('div', {}, [el('b', { text: d.name + (d.id === acc.me.id ? ' (este móvil)' : '') }), el('small', { text: (d.zonas === '*' ? 'Todos los locales' : (d.zonas || []).map(function (z) { var l = (e.locales || []).filter(function (x) { return x.zona === z; })[0]; return l ? l.name : z; }).join(', ')) + ' · desde ' + (d.at || '').slice(0, 10) })]), el('span', { class: 'accPill ' + d.nivel, text: d.nivel === 'agenda' ? 'Agenda' : d.nivel === 'numeros' ? '+ Números' : 'Control' })]));
+        list.appendChild(el('button', { class: 'accRow accItem', type: 'button', 'data-mov': d.id, on: { click: function () { devSheet(d); } } }, [el('div', {}, [el('b', { text: d.name + (d.id === acc.me.id ? ' (este móvil)' : '') }), el('small', { text: (d.zonas === '*' ? 'Todos los locales' : (d.zonas || []).map(function (z) { var l = (e.locales || []).filter(function (x) { return x.zona === z; })[0]; return l ? l.name : z; }).join(', ')) + '' }), el('small', { class: 'visto' + (d.visto ? '' : ' no'), text: vistoTxt(d) })]), /* (4.9.4) último uso en vez de «desde» */ el('span', { class: 'accPill ' + d.nivel, text: d.nivel === 'agenda' ? 'Agenda' : d.nivel === 'numeros' ? '+ Números' : 'Control' })]));
       }); box.appendChild(list); box.appendChild(el('p', { class: 'sub', text: 'Toca uno para cambiar qué ve o quitarlo. Al quitarlo deja de ver en cuanto los locales vuelven a publicar (unos minutos).' }));
     }
     if (acc.ctab === 'pcs') {
@@ -2416,12 +2442,21 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
     sel.addEventListener('change', draw);
     if (L.length > 1) card.appendChild(sel); card.appendChild(el('small', { text: 'Para Instagram, WhatsApp o un cartel en el local. Si ves solicitudes raras, cambia la llave de las clientas y comparte el enlace nuevo.' })); card.appendChild(out); box.appendChild(card); draw();
   }
+  // (4.9.4) «Último uso: hoy a las 9:40», «ayer a las 18:02», «el 3 dic.»… («Sin dato» si ese móvil no puede avisar).
+  function vistoTxt(d) {
+    if (!d.visto) return d.puede === false ? 'Último uso: sin dato (únelo a alguien del equipo)' : 'Último uso: todavía sin dato';
+    var t = new Date(d.visto); if (isNaN(t)) return 'Último uso: sin dato'; var k = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+    var hh = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2), y = new Date(Date.now() - 86400e3), yk = y.getFullYear() + '-' + ('0' + (y.getMonth() + 1)).slice(-2) + '-' + ('0' + y.getDate()).slice(-2);
+    var mins = Math.round((Date.now() - t) / 60e3);
+    return 'Último uso: ' + (mins < 60 ? (mins < 2 ? 'ahora mismo' : 'hace ' + mins + ' min') : k === today() ? 'hoy a las ' + hh : k === yk ? 'ayer a las ' + hh : 'el ' + t.getDate() + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][t.getMonth()] + '. a las ' + hh);
+  }
   function devSheet(d) {
     var box = el('div', {}, [el('small', { text: 'Qué puede ver' }), lvPick('dL', d.nivel), el('small', { text: 'Locales' }), zPick('dZ', d.zonas), el('small', { text: '¿Quién es del equipo?' }), empPick('dE', d.emp || '')]);
-    sheet([el('div', { class: 'h', text: d.ua || 'Móvil' }), el('h2', { text: d.name }), el('p', { text: 'Aprobado el ' + String(d.at).slice(0, 10) + ' por ' + (d.by || '—') }), box], function (close) {
-      return el('div', { class: 'row' }, [el('button', { type: 'button', id: 'cambiarAcc', text: 'Cambiar acceso', on: { click: function () { var p = readPick(box, 'd'); close(); doOrder('cambiar', { id: d.id, nivel: p.nivel, zonas: p.zonas, emp: p.emp }); } } }),
+    // (4.9.4) «Cambiar acceso» y «Quitar» uno al lado del otro, y la ✕ arriba a la derecha (sin «Cerrar» abajo).
+    sheet([el('div', { class: 'h', text: d.ua || 'Móvil' }), el('h2', { text: d.name }), el('p', { text: 'Aprobado el ' + String(d.at).slice(0, 10) + ' por ' + (d.by || '—') }), el('p', { class: 'vistoS', text: vistoTxt(d) }), box], function (close) {
+      return el('div', { class: 'devBtns' }, [el('button', { type: 'button', id: 'cambiarAcc', text: 'Cambiar acceso', on: { click: function () { var p = readPick(box, 'd'); close(); doOrder('cambiar', { id: d.id, nivel: p.nivel, zonas: p.zonas, emp: p.emp }); } } }),
         el('button', { type: 'button', id: 'quitarMov', class: 'danger', text: 'Quitar', on: { click: function () { if (!confirm('¿Quitar el acceso de ' + d.name + '?')) return; close(); doOrder('quitar', { id: d.id }); } } })]);
-    });
+    }, false, true);
   }
   // Invitar desde el móvil: el mismo QR que enseña el ordenador del local (dura 30 minutos).
   function inviteLink(zona) {
