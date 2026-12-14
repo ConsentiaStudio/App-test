@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="consentia-agenda-version" content="4.9.4">
-<meta name="consentia-agenda-firma" content="23inRHEH4MlcyE73JaVs7ubFX0lfK9EgWNncv7+E+XO4/UDmQLP21mFdV/C2bgUKWycjsXXXgX961TzRtFigBA==">
+<meta name="consentia-agenda-version" content="4.9.5">
+<meta name="consentia-agenda-firma" content="8kHL8eG/e2quXTZtnG27Ar/wWxlFHkSrntK1vV1Yag4oxa17FWmM53ml+vt2sY+MyzS0wVHkFRo9pmbNvdeeCg==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tHZeuWj6p/kzz0dotqU4M3X0yXEu6+1KtyrMM22/usY=' 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-fSUpm/ayoM7Dm8CCDWcce/VD3pihWCfz0XZHb9HZTGQ='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tHZeuWj6p/kzz0dotqU4M3X0yXEu6+1KtyrMM22/usY=' 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-Imts3r2NYXr5IslYlLRvXya1AKyEsK2zwVyQLTPqtQ4='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -55,8 +55,8 @@ header button svg{width:15px;height:15px;vertical-align:-3px;fill:none;stroke:cu
 body:has(.sheetBack) .fabCita{display:none}
 .sheet .nc{padding-bottom:4px}
 /* (4.6.2) Clientas (Control total y Gestión de locales) */
-#clientas{padding:12px 14px 120px}
-#clientas .cliSearchW{margin:0 -16px} /* (4.9.4) el buscador, del mismo ancho y en el mismo sitio que el de la calculadora */
+#clientas{padding:12px 0 120px;margin:0 -2px} /* (4.9.5) todo Clientas (buscador y lista) del mismo ancho que el buscador de la calculadora */
+#clientas .cliSearchW{margin:0}
 .cliTop small{display:block;color:var(--muted);font-size:12.5px;margin:8px 2px 10px}
 .cliHint{color:var(--muted);font-size:12.5px;margin:12px 2px 6px}
 .cliList{display:flex;flex-direction:column;gap:8px;margin-top:10px}
@@ -699,7 +699,6 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
 .instSteps{text-align:left;margin-top:10px}.instStep{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.instStep:first-child{border-top:0}
 .instStep i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pinkSoft);color:var(--pink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}.instStep span{flex:1;font-size:14px;line-height:1.35}
 .sheet button.instGo{background:var(--solid)}
-.pasarApp{display:flex;align-items:center;gap:10px;margin:8px 14px;padding:8px 8px 8px 12px;border:1px dashed var(--line3);border-radius:12px;font-size:13px;color:var(--muted)}.pasarApp span{flex:1}.pasarApp button{flex:none;border:0;border-radius:8px;background:var(--solid);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:9px 12px;white-space:nowrap}.pegaBox .accSubmit{margin-top:4px}.pegaBox{display:flex;flex-direction:column;gap:8px;margin:10px 0}.pegaBox textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line3);border-radius:12px;padding:10px;margin:6px 0 8px;background:var(--field);color:var(--ink)} /* (4.9.1) */.sheet button.instNo{background:transparent;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
@@ -1817,7 +1816,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
         main.appendChild(el('section', { class: 'emp' }, [el('h3', {}, [el('span', { class: 'dot', style: 'background:' + e.c }), e.n])].concat(items.map(function (i) { return i.node; }))));
       });
       if (!any) main.appendChild(el('div', { class: 'none', text: 'No hay citas este día.' }));
-      pasarFoot(main); app.appendChild(main); // (4.9.1)
+      app.appendChild(main);
     } else {
       /* ----- columnas: como la agenda del programa ----- */
       main.className = 'wide';
@@ -1860,7 +1859,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
         grid.appendChild(col);
       });
       var wrap = el('div', { class: 'gw', id: 'cuadro' }, [grid]); main.appendChild(wrap);
-      pasarFoot(main); app.appendChild(main); // (4.9.1)
+      app.appendChild(main);
       // El cuadro ocupa lo que queda de pantalla y se mueve dentro (las cabeceras y las horas se quedan fijas).
       // Al abrir un día se coloca en la hora de ahora (hoy) o donde empieza la jornada; al actualizar, no se mueve.
       fitGrid();
@@ -2073,7 +2072,6 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   // (4.9.1) Por si el icono se crea sin la dirección: «Copiar mi acceso para la app» en Safari y «Pegar mi acceso» en la app.
   // Lo copiado es lo mismo que va en la dirección (las claves cifradas con su contraseña) y vale 30 minutos.
   function xferText() { XFER.at = 0; xferKeep(); return XFER.tok ? 'consentia-acceso:' + XFER.tok : ''; }
-  function pasarFoot(main) { if (iosSafari() && acc.me && acc.state === 'activo') main.insertBefore(el('div', { class: 'pasarApp', id: 'pasarApp' }, [el('span', { text: '¿La app del icono te pide el QR?' }), copyBtn()]), main.firstChild); } // (4.9.1) arriba de la agenda, en Safari del iPhone
   function copyBtn() {
     return el('button', { type: 'button', class: 'instGo', id: 'copiarAcceso', text: 'Copiar mi acceso', 'aria-label': 'Copiar mi acceso para la app', on: { click: async function () {
       var t = xferText(); if (!t) return toast('Primero entra con tu contraseña.');
