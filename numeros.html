@@ -2,19 +2,22 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="consentia-pagina" content="panel">
-<meta name="consentia-agenda-version" content="4.9.3">
-<meta name="consentia-agenda-firma" content="3aEdgnykaI1e1T623Sj1ko1+h5neBIUCOolzZP47fNmaWJbLPlQcHeoO7N65vCPTA8kG70UX0PS+SIQPsfECDg==">
+<meta name="consentia-agenda-version" content="4.9.4">
+<meta name="consentia-agenda-firma" content="Bi279eVyWwfNL1JO7xi26pbW5NHZMXS9O8NjPIi3gwErHvlq40qh4smwccz039oKr1lV7gwBik/Ax4WNreU3BA==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ef3o21zuYXw+lOD90sw5uo5/GUnBf69AUSH3qVrmJ5A='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-3IzY+qmqVJ5rHZMKSORcYg2/TlaMfFyNkCQ5fG0SnkU='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Panel">
 <title>Números · Consentía Studio</title>
 <style>
+/* (4.9.4) Sin zoom: ni pellizcando ni con doble toque (en el iPhone, además, gesturestart) */
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 /* (4.0.1) Panel rediseñado: la misma estética que la agenda y la calculadora (negro, rosa Consentia, tarjetas blancas y
    las fechas «‹ HOY ›»). En el ordenador, menú negro a la izquierda; en el móvil, las pestañas abajo. Gráficos en SVG
    dibujados aquí mismo (no se carga nada de fuera). */
@@ -322,6 +325,8 @@ body.embed .tabsNav button:active,.days button:active,.locChip:active,.locAll:ac
 <div id="app"></div>
 <div class="tip" id="tip"></div>
 <script>
+try { ['gesturestart', 'gesturechange'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); }); } catch (e) { } // (4.9.4) sin zoom en el iPhone
+
 (function () {
   'use strict';
   // (4.7.0) Tema claro u oscuro: dentro de la app del móvil, el que tenga elegido (Apariencia), que le manda la app al
