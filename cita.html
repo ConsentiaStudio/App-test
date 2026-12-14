@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="consentia-pagina" content="cita">
-<meta name="consentia-agenda-version" content="4.9.3">
-<meta name="consentia-agenda-firma" content="2Idm5CkvZR2wAXDKDDcl4VrsWXmMmviD0t2j//TFt4loZFWLayIBwW8xHiB+sZHfGaFzC13xvk8PHFqwFsrqAQ==">
+<meta name="consentia-agenda-version" content="4.9.4">
+<meta name="consentia-agenda-firma" content="3Ut0DKA4x3LzN08mkPgytjkR348rJwCQLcUSblRrmN5IEOypX+RLB5bBaYA8kVnV78Eh27Q/PEV+gBjqtI+vBw==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-U/SoB3ex+vjivLM/BRza33Pfib5tUZfF98RYqI4SjQo='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9fIYulsiVP8uyGyW2DnsAUe9tsecs4dPnt5ESOqflHg='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="cita.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -16,6 +16,9 @@
 <meta name="apple-mobile-web-app-title" content="Mis citas">
 <title>Pide tu cita</title>
 <style>
+/* (4.9.4) Sin zoom: ni pellizcando ni con doble toque (en el iPhone, además, gesturestart) */
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 :root{--pink:#ff2b91;--ink:#111113;--mute:#6b6b72;--line:#ececef;--bg:#ffffff;--ok:#1d8a4a;--warn:#9a6400;--bad:#c62828;--soft:#fff0f7;--card:#ffffff;--field:#f5f5f7;--bar:rgba(255,255,255,.94);--solid:#111113;--line2:#f1f1f3;color-scheme:light}
 html[data-theme=oscuro]{--ink:#f4f2ee;--mute:#9b9aa3;--line:#26262c;--bg:#0e0e11;--ok:#4cc38a;--warn:#ffd98a;--bad:#ff8fa3;--soft:rgba(255,43,145,.16);--card:#18181c;--field:#1d1d22;--bar:rgba(18,18,21,.94);--solid:#ff2b91;--line2:#222228;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -182,6 +185,8 @@ html[data-theme=oscuro] .ap .d.ok{background:#12301f}html[data-theme=oscuro] .ap
 <body>
 <main id="app"></main>
 <script>
+try { ['gesturestart', 'gesturechange'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); }); } catch (e) { } // (4.9.4) sin zoom en el iPhone
+
 (function () {
   'use strict';
   var SC = crypto.subtle, TE = new TextEncoder(), TD = new TextDecoder();
