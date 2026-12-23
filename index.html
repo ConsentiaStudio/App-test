@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="consentia-agenda-version" content="4.9.8">
-<meta name="consentia-agenda-firma" content="eqgCRJgOV60UthgY+oTcEha2QfTHEr6s4e0yPArABOjXju+4XoDCZ9nibVt59QU0Ze8v0eKX1bSye1DHRsuAAg==">
+<meta name="consentia-agenda-version" content="4.9.9">
+<meta name="consentia-agenda-firma" content="9YoweUcwURHow2IuK//WJ954HGNQ3niDptZfwAUNpia/I0IzxxqRqk2Ern56UQIsmzTMUA4nXukgOkwEZDmTCg==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tHZeuWj6p/kzz0dotqU4M3X0yXEu6+1KtyrMM22/usY=' 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-Imts3r2NYXr5IslYlLRvXya1AKyEsK2zwVyQLTPqtQ4='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tHZeuWj6p/kzz0dotqU4M3X0yXEu6+1KtyrMM22/usY=' 'sha256-zcqbrxfr629Mo6SZuxfFVHEV6k4Jt5HiKjbik+5OPKg=' 'sha256-aRPyku/Wd9fK8x7i2Eoi1dLqrM2iTJQp0a6zK6XXmuE='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -699,6 +699,45 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
 .instSteps{text-align:left;margin-top:10px}.instStep{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.instStep:first-child{border-top:0}
 .instStep i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pinkSoft);color:var(--pink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}.instStep span{flex:1;font-size:14px;line-height:1.35}
 .sheet button.instGo{background:var(--solid)}
+/* (4.9.9) Ficha de la clienta (opción A): tarjetas con hoja de calendario y desplegables del historial */
+.cliH small{font-weight:700;margin-left:6px}
+.cliCard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.cliCard.first{border:2px solid var(--pink);box-shadow:0 8px 22px rgba(255,43,145,.14)}
+.cliCal{flex:none;width:62px;border-radius:14px;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--card)}
+.cliCal .m{background:var(--pink);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;padding:3px 0;letter-spacing:.06em}
+.cliCal .d{font-size:26px;font-weight:900;line-height:1.05;padding-top:4px}
+.cliCal .w{font-size:11px;color:var(--muted);font-weight:700;padding-bottom:5px;text-transform:capitalize}
+.cliInf{flex:1;min-width:0}
+.cliInf .t{font-size:18px;font-weight:900}
+.cliInf .s{font-size:14.5px;font-weight:700;margin-top:2px}
+.cliInf .e{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px}
+.cliAv2{width:20px;height:20px;border-radius:50%;background:var(--pinkSoft);color:var(--pink);font-size:10px;font-weight:900;display:inline-grid;place-items:center;flex:none}
+.cliPill{display:inline-block;background:var(--pinkSoft);color:var(--pink);font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;margin-bottom:6px}
+.cliFold{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.sheet .cliFoldH{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:13px 14px;background:transparent;border:0;border-radius:0;color:var(--ink);font:inherit;font-weight:800;font-size:15px;text-align:left}
+.cliFoldH .ft{flex:1}
+.cliFoldH .n{font-size:12px;font-weight:800;color:var(--muted);background:var(--field);border-radius:99px;padding:3px 9px}
+.cliFoldH .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--field);color:var(--ink2);font-size:15px}
+.sheet .cliFoldH .ic svg{display:block;width:17px;height:17px}
+.cliFoldH .ic.r{background:#fde8e8;color:#c0262d}
+.sheet .cliFoldH svg.chev{display:block;width:20px;height:20px;flex:none;color:var(--muted);transform-origin:50% 50%;transition:transform .2s}
+.sheet .cliFold.open svg.chev{transform:rotate(180deg)}
+.cliFoldB{border-top:1px solid var(--line2)}
+.cliFoldB .sub{margin:12px 14px}
+.cliHrow{display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line2)}
+.cliHrow:first-child{border-top:0}
+.cliHrow .hd{flex:none;width:100px}
+.cliHrow .hd b{display:block;font-size:14px;text-transform:capitalize}
+.cliHrow .hd small,.cliHrow .hs small{font-size:12px;color:var(--muted)}
+.cliHrow .hs{flex:1;min-width:0}
+.cliHrow .hs b{display:block;font-size:14px}
+.cliHrow.x .hs b{text-decoration:line-through;color:var(--muted)}
+.cliTag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;margin-left:6px;text-transform:uppercase}
+.cliTag.r{background:#fde8e8;color:#c0262d}
+.cliTag.n{background:#fff4dc;color:#9a6200}
+html[data-theme=oscuro] .cliTag.r,html[data-theme=oscuro] .cliFoldH .ic.r{background:rgba(224,64,72,.18);color:#ff8a90}
+html[data-theme=oscuro] .cliTag.n{background:rgba(240,180,76,.16);color:#f0b44c}
+@media (prefers-reduced-motion:reduce){.sheet .cliFoldH svg.chev{transition:none}}
 </style>
 </head>
 <body>
@@ -1611,10 +1650,14 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
         var fc = null; if (nivel() === 'control') { try { fc = await getJson(rawUrl(key, 'agenda-c.json')); } catch (e) { fc = null; } if (fc && (fc.f !== FMT_AG2 || fc.z !== key || fc.n !== 'agenda-c.json')) fc = null; }
         // (4.6.2) Con Control total o Gestión de locales: las clientas del local y sus citas (agenda-k.json, cifrada solo para ellos).
         var fk = null; if (cliOk()) { try { fk = await getJson(rawUrl(key, 'agenda-k.json')); } catch (e) { fk = null; } if (fk && (fk.f !== FMT_AG2 || fk.z !== key || fk.n !== 'agenda-k.json')) fk = null; }
-        var tag = f.c + (fc ? '|' + fc.c : '') + (fk ? '|k' + fk.c : '');
+        // (4.9.9) Los teléfonos ENTEROS (agenda-t.json): cifrados solo para Control total y, si Control total lo enciende en Ajustes, para
+        // «Gestión de locales» y «Agenda, horario y números». Si este móvil no puede abrirlo, sus teléfonos siguen con asteriscos.
+        var ft = null; if (fk) { try { ft = await getJson(rawUrl(key, 'agenda-t.json')); } catch (e) { ft = null; } if (ft && (ft.f !== FMT_AG2 || ft.z !== key || ft.n !== 'agenda-t.json')) ft = null; }
+        var tag = f.c + (fc ? '|' + fc.c : '') + (fk ? '|k' + fk.c : '') + (ft ? '|t' + ft.c : '');
         var data = p && p.tag === tag && p.data ? p.data : (fc && await openFile(fc)) || await openFile(f); if (!data) continue;
         data.$z = ls[i].zona; /* (4.4.0) a qué local pertenece, para las órdenes de citas */
         var cli = p && p.tag === tag ? p.cli || null : fk ? await openFile(fk) : null; if (cli && (cli.kind !== 'clientas' || !Array.isArray(cli.clients))) cli = null;
+        if (cli && ft && !(p && p.tag === tag)) { var tl = await openFile(ft); if (tl && tl.kind === 'telefonos' && Array.isArray(tl.tel)) { var tm = {}; tl.tel.forEach(function (t) { if (Array.isArray(t) && typeof t[1] === 'string') tm[t[0]] = t[1].slice(0, 30); }); cli.clients.forEach(function (x) { if (tm[x[0]]) x[2] = tm[x[0]]; }); cli.telOk = true; } } // (4.9.9)
         out.push({ key: key, file: f, tag: tag, data: data, cli: cli });
       }
       out.sort(function (a, b) { return txt(a.data.center.l || a.data.center.n).localeCompare(txt(b.data.center.l || b.data.center.n)); });
@@ -2255,8 +2298,8 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   /* ---------- la barra de abajo según el acceso ---------- */
   var TAB_ICONS = { clientas: [['circle', { cx: '9', cy: '8', r: '4' }], ['path', { d: 'M2 20a7 7 0 0 1 14 0' }], ['path', { d: 'M16 4.5a4 4 0 0 1 0 7M18.5 20a6 6 0 0 0-2.5-5' }]], inicio: [['path', { d: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z' }]], numeros: [['path', { d: 'M4 20V10M10 20V4M16 20v-7M22 20H2' }]], control: [['path', { d: 'M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z' }], ['path', { d: 'M9 12l2 2 4-4' }]] };
   function isCtl() { var n = nivel(); return n === 'control' || n === 'gestion'; } // (4.3.0) «Gestión de locales»: su Control, reducido
-  function modesFor() { var n = nivel(); return !v2On() || n === 'agenda' ? ['agenda', 'calc'] : n === 'numeros' ? ['agenda', 'calc', 'numeros'] : ['agenda', 'clientas', 'calc', 'numeros', 'control']; } // (4.2.2) sin «Inicio» · (4.6.2) + «Clientas» (Control total y Gestión)
-  function cliOk() { var n = nivel(); return v2On() && (n === 'control' || n === 'gestion'); }
+  function modesFor() { var n = nivel(); return !v2On() || n === 'agenda' ? ['agenda', 'calc'] : n === 'numeros' ? ['agenda', 'clientas', 'calc', 'numeros'] : ['agenda', 'clientas', 'calc', 'numeros', 'control']; } // (4.2.2) sin «Inicio» · (4.6.2) + «Clientas» (Control total y Gestión) · (4.9.9) y «Agenda, horario y números»
+  function cliOk() { var n = nivel(); return v2On() && (n === 'control' || n === 'gestion' || n === 'numeros'); } // (4.9.9) + Números
   function tabsBar() {
     var L = { agenda: 'Agenda', clientas: 'Clientas', calc: 'Calculadora', numeros: 'Números', control: nivel() === 'gestion' ? 'Gestión' : 'Control' };
     var ic = { agenda: ICON.agenda, clientas: TAB_ICONS.clientas, calc: ICON.calc, numeros: TAB_ICONS.numeros, control: TAB_ICONS.control };
@@ -2297,7 +2340,7 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
 
   /* ---------- Números (la página de los números, dentro) ---------- */
   // (4.6.2) Clientas del local: buscar por nombre o por el principio del teléfono y ver sus citas («¿cuándo tengo la
-  // siguiente?»). El teléfono llega sin las 4 últimas cifras. Con Control total, «＋ Darle cita» abre la cita ya con ella.
+  // siguiente?»). El teléfono llega sin las 4 últimas cifras (4.9.9: entero con Control total, o si Control total lo enciende en Ajustes). Con Control total, «＋ Darle cita» abre la cita ya con ella.
   // (4.9.0) Mientras llega la agenda: su forma en gris (dos trabajadoras, las horas y unas citas) que brilla, en vez de «Cargando…»
   function skelAgenda() {
     var g = el('div', { class: 'skGrid' }), i;
@@ -2334,22 +2377,39 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
   function shortDay(k) { var p = String(k).split('-'); return ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'][dow(k)] + ' ' + (+p[2]) + ' ' + MESES[+p[1] - 1].slice(0, 3) + (p[0] !== today().slice(0, 4) ? ' ' + p[0] : ''); }
   // (4.7.1) A pantalla completa: arriba la ✕ con su nombre (★ si es VIP) y su teléfono; abajo «Cerrar» y, con Control total,
   // «＋ Darle cita», siempre a la vista. En medio: citas del último año, anuladas, con quién suele ir y sus citas.
+  // (4.9.9) Opción A de la maqueta: las próximas citas en tarjetas con su hoja de calendario (la primera, en rosa con «La próxima ·
+  // dentro de N días»); debajo, «Historial» con dos desplegables cerrados: «Citas pasadas» (y las que no vino) y «Canceladas».
   function cliSheet(c, x) {
     var k = c.cli, t0 = today(), mine = (k.citas || []).filter(function (a) { return a.c === x[0]; });
-    var next = mine.filter(function (a) { return a.d >= t0 && !a.st; }), past = mine.filter(function (a) { return a.d < t0 || a.st; }).reverse().slice(0, 12);
-    var done = mine.filter(function (a) { return a.d < t0 && !a.st; }), anul = mine.filter(function (a) { return a.st === 'x'; }).length, cnt = {}, best = '';
+    var next = mine.filter(function (a) { return a.d >= t0 && !a.st; }), past = mine.filter(function (a) { return a.d < t0 && a.st !== 'x'; }).reverse(), canc = mine.filter(function (a) { return a.st === 'x'; }).reverse();
+    var done = mine.filter(function (a) { return a.d < t0 && !a.st; }), anul = canc.length, cnt = {}, best = '';
     mine.filter(function (a) { return !a.st && a.emp; }).forEach(function (a) { cnt[a.emp] = (cnt[a.emp] || 0) + 1; if (!best || cnt[a.emp] > cnt[best]) best = a.emp; });
-    var row = function (a) { return el('div', { class: 'cliCita' + (a.st ? ' x' : '') }, [el('div', { class: 'cd' }, [el('b', { text: shortDay(a.d) }), el('small', { text: a.s + '–' + a.e })]), el('div', { class: 'cs' }, [el('b', { text: (a.sv || []).join(' + ') || 'Cita' }), el('small', { text: (a.emp ? 'con ' + a.emp : '') + (a.st === 'x' ? ' · anulada' : a.st === 'n' ? ' · no vino' : '') })])]); };
+    var falta = function (d) { var n = Math.round((Date.parse(d + 'T12:00:00') - Date.parse(t0 + 'T12:00:00')) / 864e5); return n <= 0 ? 'hoy' : n === 1 ? 'mañana' : 'dentro de ' + n + ' días'; };
+    var card = function (a, i) { var p = String(a.d).split('-'), w = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'][dow(a.d)];
+      return el('div', { class: 'cliCard' + (i === 0 ? ' first' : ''), 'data-d': a.d }, [el('div', { class: 'cliCal' }, [el('div', { class: 'm', text: MESES[+p[1] - 1].slice(0, 3) + (p[0] !== t0.slice(0, 4) ? ' ' + p[0].slice(2) : '') }), el('div', { class: 'd', text: String(+p[2]) }), el('div', { class: 'w', text: w })]),
+        el('div', { class: 'cliInf' }, [i === 0 ? el('span', { class: 'cliPill', text: 'La próxima · ' + falta(a.d) }) : null, el('div', { class: 't', text: a.s + ' – ' + a.e }), el('div', { class: 's', text: (a.sv || []).join(' + ') || 'Cita' }),
+          a.emp ? el('div', { class: 'e' }, [el('span', { class: 'cliAv2', text: a.emp.charAt(0).toUpperCase() }), document.createTextNode('con ' + a.emp)]) : null])]); };
+    var row = function (a) { return el('div', { class: 'cliHrow' + (a.st === 'x' ? ' x' : '') }, [el('div', { class: 'hd' }, [el('b', { text: shortDay(a.d) }), el('small', { text: a.s + '–' + a.e })]),
+      el('div', { class: 'hs' }, [el('b', { text: (a.sv || []).join(' + ') || 'Cita' }), el('small', {}, [document.createTextNode(a.emp ? 'con ' + a.emp : ''), a.st === 'x' ? el('span', { class: 'cliTag r', text: 'Anulada' }) : a.st === 'n' ? el('span', { class: 'cliTag n', text: 'No vino' }) : null])])]); };
+    var fold = function (id, title, ic, list, vacio) { var body = null, box = el('div', { class: 'cliFold', id: id });
+      var head = el('button', { type: 'button', class: 'cliFoldH', 'aria-expanded': 'false', on: { click: function () { var open = !box.classList.contains('open'); box.classList.toggle('open', open); head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && !body) { body = el('div', { class: 'cliFoldB' }, list.length ? list.map(row) : [el('p', { class: 'sub', text: vacio })]); box.appendChild(body); } if (body) body.hidden = !open; } } },
+        [ic, el('span', { class: 'ft', text: title }), el('span', { class: 'n', text: String(list.length) }), svgChev()]);
+      box.appendChild(head); return box; };
     var mini = function (l, v) { return el('div', { class: 'cliMini' }, [el('small', { text: l }), el('b', { text: v })]); };
     var can = nivel() === 'control' && c.data && c.data.full;
     sheet(function (close) { return [el('div', { class: 'ncCab' }, [el('div', { class: 'ncTop' }, [el('button', { type: 'button', class: 'ncX', id: 'cerrarCli', 'aria-label': 'Cerrar', title: 'Cerrar', on: { click: close } }, [svgX()]),
-        el('div', { class: 'ncTopT' }, [el('b', {}, [document.createTextNode(txt(x[1], 80)), x[3] ? el('span', { class: 'vipStar', text: ' ★' }) : null]), el('small', { text: (x[2] || 'sin teléfono') + (x[3] ? ' · VIP' : '') })])])]),
+        el('div', { class: 'ncTopT' }, [el('b', {}, [document.createTextNode(txt(x[1], 80)), x[3] ? el('span', { class: 'vipStar', text: ' ★' }) : null]), el('small', { id: 'cliTel', text: (x[2] || 'sin teléfono') + (x[3] ? ' · VIP' : '') })])])]),
       el('div', { class: 'cliBody' }, [el('div', { class: 'cliMinis' }, [mini('Citas en 1 año', String(done.length)), mini('Anuladas', String(anul)), mini('Suele ir con', best || '—')]),
-        el('h3', { class: 'cliH', text: next.length ? 'Próximas citas (' + next.length + ')' : 'Próximas citas' }), next.length ? el('div', { id: 'cliProximas' }, next.map(row)) : el('p', { class: 'sub', id: 'cliProximas', text: 'No tiene ninguna cita pedida.' }),
-        past.length ? el('h3', { class: 'cliH', text: 'Últimas citas' }) : null, past.length ? el('div', { id: 'cliPasadas' }, past.map(row)) : null])]; },
+        el('h3', { class: 'cliH' }, [document.createTextNode('Próximas citas'), next.length ? el('small', { text: ' ' + next.length }) : null]), next.length ? el('div', { id: 'cliProximas' }, next.map(card)) : el('p', { class: 'sub', id: 'cliProximas', text: 'No tiene ninguna cita pedida.' }),
+        el('h3', { class: 'cliH', text: 'Historial' }), fold('cliPasadas', 'Citas pasadas', el('span', { class: 'ic' }, [svgClock()]), past, 'Ninguna en el último año.'),
+        fold('cliCanceladas', 'Canceladas', el('span', { class: 'ic r', text: '✕' }), canc, 'Ninguna cancelada en el último año.')])]; },
       function (close) { return el('div', { class: 'ncBar' }, [el('div', { class: 'ncBarIn' }, [el('div', { class: 'ncBarB' }, [el('button', { type: 'button', class: 'ncBack wide', id: 'cerrarFichaCli', text: 'Cerrar', on: { click: close } }),
         can ? el('button', { type: 'button', id: 'cliDarCita', class: 'ncNext', text: '＋ Darle cita', on: { click: function () { close(); citaForm(c.data, null, { id: x[0], n: x[1] }); } } }) : null])])]); }, true);
   }
+  function svgNs(d, sw) { var n = 'http://www.w3.org/2000/svg', s = document.createElementNS(n, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); (Array.isArray(d) ? d : [d]).forEach(function (x) { var p = document.createElementNS(n, x.r ? 'circle' : 'path'); if (x.r) { p.setAttribute('cx', x.cx); p.setAttribute('cy', x.cy); p.setAttribute('r', x.r); } else p.setAttribute('d', x); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', sw || '2.2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); s.appendChild(p); }); return s; }
+  function svgChev() { var s = svgNs('M6 9l6 6 6-6', '2.4'); s.setAttribute('class', 'chev'); return s; }
+  function svgClock() { return svgNs([{ cx: 12, cy: 12, r: 9 }, 'M12 7v5l3 2']); }
 
   function renderNumeros(root) {
     if (!acc.nNode) {
@@ -2388,6 +2448,13 @@ html[data-theme=oscuro] .upd{background:#2b2210;color:#ffd98a;border-color:#5a47
       var on0 = !!((e.ajustes || {}).pasoExtras), sw = el('input', { type: 'checkbox', id: 'ajExtras', class: 'swIn', checked: on0 ? 'checked' : null, on: { change: function () { doOrder('ajustesApp', { pasoExtras: sw.checked }, sw.checked ? 'Paso «Extras» encendido: se aplica en unos segundos.' : 'Paso «Extras» apagado: se aplica en unos segundos.'); } } });
       box.appendChild(el('div', { class: 'accCard ajCard' }, [el('label', { class: 'ajRow', for: 'ajExtras' }, [el('div', {}, [el('b', { text: 'Paso «Extras» al dar cita' }), el('small', { text: 'Después de Servicios sale un paso para elegir los extras (nail art, francesa…). Van en la nota de la cita. Viene apagado.' })]), el('span', { class: 'sw' }, [sw, el('i')])])]));
       box.appendChild(el('p', { class: 'sub', text: on0 ? 'Encendido: Clienta › Servicios › Extras › Cuándo.' : 'Apagado: Clienta › Servicios › Cuándo.' }));
+      // (4.9.9) Teléfonos enteros de las clientas: Control total los ve siempre; aquí se encienden para «Gestión de locales» y para
+      // «Agenda, horario y números» (vienen apagados: ven el número con asteriscos). «Agenda y horario» no tiene «Clientas».
+      [['telGestion', 'ajTelGestion', 'Gestión de locales'], ['telNumeros', 'ajTelNumeros', 'Agenda, horario y números']].forEach(function (t) {
+        var on1 = !!((e.ajustes || {})[t[0]]), sw1 = el('input', { type: 'checkbox', id: t[1], class: 'swIn', checked: on1 ? 'checked' : null, on: { change: function () { var g = {}; g[t[0]] = sw1.checked; doOrder('ajustesApp', g, (sw1.checked ? 'Encendido' : 'Apagado') + ': se aplica en unos minutos (cuando el ordenador vuelva a publicar las clientas).'); } } });
+        box.appendChild(el('div', { class: 'accCard ajCard', 'data-aj': t[0] }, [el('label', { class: 'ajRow', for: t[1] }, [el('div', {}, [el('b', { text: 'Teléfonos completos para «' + t[2] + '»' }), el('small', { text: on1 ? 'Ven el número entero de las clientas.' : 'Ven el número con asteriscos al final (612 34• •••). Viene apagado.' })]), el('span', { class: 'sw' }, [sw1, el('i')])])]));
+      });
+      box.appendChild(el('p', { class: 'sub', text: 'Control total ve siempre los teléfonos completos. Quien solo tiene «Agenda y horario» no tiene el apartado Clientas.' }));
       box.appendChild(el('p', { class: 'sub', text: 'Solo lo ve Control total. Vale para todos los móviles de la empresa.' }));
     }
     if (acc.ctab === 'sol') {
