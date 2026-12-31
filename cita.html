@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="consentia-pagina" content="cita">
-<meta name="consentia-agenda-version" content="4.9.9">
-<meta name="consentia-agenda-firma" content="6JJ2JiXejIM1LH1jSIlDN9sUewFKHv/0KOs/iyE/gyfBF1kwwLLo8xlmlzWGjFig2gsp9i3ukoIApPiF06y6Dg==">
+<meta name="consentia-agenda-version" content="4.9.12">
+<meta name="consentia-agenda-firma" content="asu1B6obKyo2CMWgGdCDIwbFSPHrKdEeaUOPqla52K09tRcrJ3wsBruzjIoAg7B/cOYgG5xXFOsn+JRMhj8TBw==">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9fIYulsiVP8uyGyW2DnsAUe9tsecs4dPnt5ESOqflHg='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-kfC1hLwsWlRtY6ZzR5JOH8SqqRHmIHC6pKCljDWr0mw='; connect-src https://api.github.com https://raw.githubusercontent.com; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="cita.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -448,6 +448,9 @@ try { ['gesturestart', 'gesturechange'].forEach(function (t) { document.addEvent
       if (r.hidden || (res && res.state === 'anulada')) { if (!r.hidden) hideReq(r.id, true); res = Object.assign({}, res || {}, { state: 'anulada', mine: true }); }
       out.push({ r: r, res: res });
     }
+    // (4.9.12) Lo que haya anulado mientras se leía: manda lo anulado, no lo leído antes.
+    var anul = {}; (store('reqs') || []).forEach(function (x) { if (x.hidden) anul[x.id] = 1; });
+    out.forEach(function (m) { if (anul[m.r.id]) { m.r.hidden = true; m.res = Object.assign({}, m.res || {}, { state: 'anulada', mine: true }); } });
     S.mine = out; S.mineBusy = false; S.avisos = null; render(); instCheck(); // (4.7.1)
   }
   function hideReq(id, keep) { var l = store('reqs') || []; l.forEach(function (x) { if (x.id === id) x.hidden = true; }); store('reqs', l); if (!keep) S.mine.forEach(function (m) { if (m.r.id === id) m.res = Object.assign({}, m.res || {}, { state: 'anulada', mine: true }); }); }
